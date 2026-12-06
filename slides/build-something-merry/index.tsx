@@ -826,7 +826,7 @@ const Crew: Page = () => (
     >
       <CrewCard
         n="01"
-        name="Mariana Ecegiova"
+        name="Mariana Klimsova"
         photo={photoMariana}
         initials="ME"
         role="IPFabric"
@@ -896,7 +896,7 @@ const Crew: Page = () => (
       />
       <CrewCard
         n="06"
-        name="Ivo Klimša"
+        name="Ivo Klimsa"
         photo={photoIvo}
         initials="IK"
         links={[
