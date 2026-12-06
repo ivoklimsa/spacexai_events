@@ -14,6 +14,7 @@ import dejanLiQr from './assets/dejan-li-qr.svg';
 import dejanXQr from './assets/dejan-x-qr.svg';
 import ivoLiQr from './assets/ivo-li-qr.svg';
 import ivoXQr from './assets/ivo-x-qr.svg';
+import katkaLiQr from './assets/katka-li-qr.svg';
 import kornelLiQr from './assets/kornel-li-qr.svg';
 import kornelXQr from './assets/kornel-x-qr.svg';
 import marianaLiQr from './assets/mariana-li-qr.svg';
@@ -895,6 +896,13 @@ const Crew: Page = () => (
         name="Katka Kolarova"
         initials="KK"
         role="Mergit"
+        links={[
+          {
+            label: 'LI',
+            src: katkaLiQr,
+            href: 'https://www.linkedin.com/in/kate%C5%99ina-kol%C3%A1%C5%99ov%C3%A1-871520a6/',
+          },
+        ]}
       />
     </div>
     <Footer />
