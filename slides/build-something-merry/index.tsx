@@ -782,11 +782,15 @@ const Crew: Page = () => (
   </div>
 );
 
+/** Matches partner name type — logos must not exceed this optical height. */
+const PARTNER_NAME_SIZE = 44;
+const PARTNER_ROW_HEIGHT = Math.round(PARTNER_NAME_SIZE * 1.15);
+
 const PartnerLogo = ({
   src,
   alt,
-  height = 48,
-  maxWidth = 280,
+  height = PARTNER_NAME_SIZE,
+  maxWidth = 420,
 }: {
   src: string;
   alt: string;
@@ -800,6 +804,7 @@ const PartnerLogo = ({
       height,
       width: 'auto',
       maxWidth,
+      maxHeight: PARTNER_NAME_SIZE,
       objectFit: 'contain',
       display: 'block',
       background: 'transparent',
@@ -811,13 +816,11 @@ const PartnerCard = ({
   n,
   name,
   logo,
-  logoHeight,
   showName = true,
 }: {
   n: string;
   name: string;
   logo: string;
-  logoHeight?: number;
   showName?: boolean;
 }) => (
   <div
@@ -849,18 +852,20 @@ const PartnerCard = ({
         display: 'flex',
         alignItems: 'center',
         gap: 24,
-        flexWrap: 'wrap',
-        minHeight: 72,
+        flexWrap: 'nowrap',
+        height: PARTNER_ROW_HEIGHT,
+        minHeight: PARTNER_ROW_HEIGHT,
       }}
     >
-      <PartnerLogo
-        src={logo}
-        alt={`${name} logo`}
-        height={logoHeight ?? (showName ? 44 : 64)}
-        maxWidth={showName ? 280 : 520}
-      />
+      <PartnerLogo src={logo} alt={`${name} logo`} height={PARTNER_NAME_SIZE} />
       {showName ? (
-        <span style={{ fontSize: 44, fontWeight: 700, lineHeight: 1.15 }}>
+        <span
+          style={{
+            fontSize: PARTNER_NAME_SIZE,
+            fontWeight: 700,
+            lineHeight: 1.15,
+          }}
+        >
           {name}
         </span>
       ) : null}
@@ -912,27 +917,20 @@ const Partners: Page = () => (
         alignContent: 'start',
       }}
     >
-      <PartnerCard
-        n="01"
-        name="SpaceXAI"
-        logo={logoSpacexai}
-        logoHeight={52}
-      />
+      <PartnerCard n="01" name="SpaceXAI" logo={logoSpacexai} />
       <PartnerCard
         n="02"
         name="IPFabric"
         logo={logoIpfabric}
-        logoHeight={72}
         showName={false}
       />
       <PartnerCard
         n="03"
         name="BetterStack"
         logo={logoBetterstack}
-        logoHeight={68}
         showName={false}
       />
-      <PartnerCard n="04" name="Mergit" logo={logoMergit} logoHeight={48} />
+      <PartnerCard n="04" name="Mergit" logo={logoMergit} />
     </div>
     <Footer />
   </div>
