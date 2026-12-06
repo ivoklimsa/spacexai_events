@@ -786,10 +786,12 @@ const PartnerLogo = ({
   src,
   alt,
   height = 48,
+  maxWidth = 280,
 }: {
   src: string;
   alt: string;
   height?: number;
+  maxWidth?: number;
 }) => (
   <img
     src={src}
@@ -797,7 +799,7 @@ const PartnerLogo = ({
     style={{
       height,
       width: 'auto',
-      maxWidth: 280,
+      maxWidth,
       objectFit: 'contain',
       display: 'block',
       background: 'transparent',
@@ -810,11 +812,13 @@ const PartnerCard = ({
   name,
   logo,
   logoHeight,
+  showName = true,
 }: {
   n: string;
   name: string;
   logo: string;
   logoHeight?: number;
+  showName?: boolean;
 }) => (
   <div
     style={{
@@ -846,12 +850,20 @@ const PartnerCard = ({
         alignItems: 'center',
         gap: 24,
         flexWrap: 'wrap',
+        minHeight: 72,
       }}
     >
-      <PartnerLogo src={logo} alt={`${name} logo`} height={logoHeight ?? 44} />
-      <span style={{ fontSize: 44, fontWeight: 700, lineHeight: 1.15 }}>
-        {name}
-      </span>
+      <PartnerLogo
+        src={logo}
+        alt={`${name} logo`}
+        height={logoHeight ?? (showName ? 44 : 64)}
+        maxWidth={showName ? 280 : 520}
+      />
+      {showName ? (
+        <span style={{ fontSize: 44, fontWeight: 700, lineHeight: 1.15 }}>
+          {name}
+        </span>
+      ) : null}
     </div>
     <span
       style={{
@@ -906,12 +918,19 @@ const Partners: Page = () => (
         logo={logoSpacexai}
         logoHeight={52}
       />
-      <PartnerCard n="02" name="IPFabric" logo={logoIpfabric} logoHeight={36} />
+      <PartnerCard
+        n="02"
+        name="IPFabric"
+        logo={logoIpfabric}
+        logoHeight={72}
+        showName={false}
+      />
       <PartnerCard
         n="03"
         name="BetterStack"
         logo={logoBetterstack}
-        logoHeight={34}
+        logoHeight={68}
+        showName={false}
       />
       <PartnerCard n="04" name="Mergit" logo={logoMergit} logoHeight={48} />
     </div>
