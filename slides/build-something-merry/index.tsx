@@ -16,6 +16,7 @@ import ivoLiQr from './assets/ivo-li-qr.svg';
 import ivoXQr from './assets/ivo-x-qr.svg';
 import kornelLiQr from './assets/kornel-li-qr.svg';
 import kornelXQr from './assets/kornel-x-qr.svg';
+import marianaLiQr from './assets/mariana-li-qr.svg';
 import logoBetterstack from './assets/logo-betterstack.svg';
 import logoIpfabric from './assets/logo-ipfabric.svg';
 import logoMergit from './assets/logo-mergit.svg';
@@ -23,6 +24,7 @@ import logoSpacexai from './assets/logo-spacexai.png';
 import photoDejan from './assets/photo-dejan.jpg';
 import photoIvo from './assets/photo-ivo.jpg';
 import photoKornel from './assets/photo-kornel.jpg';
+import photoMariana from './assets/photo-mariana.jpg';
 import photoPavel from './assets/photo-pavel.jpg';
 import photoPetr from './assets/photo-petr.jpg';
 
@@ -694,12 +696,14 @@ const CrewCard = ({
   name,
   photo,
   initials,
+  role = 'SpaceXAI Ambassador',
   links,
 }: {
   n: string;
   name: string;
   photo?: string;
   initials: string;
+  role?: string;
   links?: CrewLink[];
 }) => (
   <div
@@ -755,7 +759,7 @@ const CrewCard = ({
           paddingTop: 8,
         }}
       >
-        SpaceXAI Ambassador
+        {role}
       </span>
     </div>
     {links?.length ? (
@@ -799,21 +803,22 @@ const Crew: Page = () => (
         fontFamily: 'var(--osd-font-display)',
         fontSize: 58,
         fontWeight: 800,
-        margin: '12px 0 28px',
+        margin: '8px 0 16px',
         lineHeight: 1.05,
       }}
     >
-      SpaceXAI crew today.
+      <ScrambleText text="Hosting Crew" delay={160} />
     </h2>
     <div
       style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
-        gap: 24,
+        gap: 16,
         flex: 1,
         maxWidth: 1680,
         minHeight: 0,
-        alignContent: 'start',
+        alignContent: 'stretch',
+        alignItems: 'stretch',
       }}
     >
       <CrewCard
@@ -870,6 +875,26 @@ const Crew: Page = () => (
             href: 'https://www.linkedin.com/in/ivoklimsa',
           },
         ]}
+      />
+      <CrewCard
+        n="05"
+        name="Mariana Ecegiova"
+        photo={photoMariana}
+        initials="ME"
+        role="IPFabric"
+        links={[
+          {
+            label: 'LI',
+            src: marianaLiQr,
+            href: 'https://www.linkedin.com/in/marianaecegiova',
+          },
+        ]}
+      />
+      <CrewCard
+        n="06"
+        name="Katka Kolarova"
+        initials="KK"
+        role="Mergit"
       />
     </div>
     <Footer />
