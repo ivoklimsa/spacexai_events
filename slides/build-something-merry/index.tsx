@@ -1340,7 +1340,7 @@ const HelpRow = ({
       className="merry-fade"
       style={{
         display: 'grid',
-        gridTemplateColumns: '220px 120px 1fr',
+        gridTemplateColumns: '100px 220px 1fr',
         gap: 28,
         alignItems: 'center',
         padding: '22px 0',
@@ -1373,7 +1373,7 @@ const HelpRow = ({
           style={{
             height: logoHeight ?? 40,
             width: 'auto',
-            maxWidth: 110,
+            maxWidth: 200,
             objectFit: 'contain',
             display: 'block',
           }}
@@ -1446,7 +1446,7 @@ const AskForHelp: Page = () => {
       <div style={{ flex: 1, maxWidth: 1680, minHeight: 0 }}>
         <HelpRow
           n="01"
-          name="Katka Kolarova · Mergit"
+          name="Katka Kolarova"
           detail="Presentation polishment"
           logo={logoMergit}
           logoHeight={44}
