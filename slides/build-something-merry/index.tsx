@@ -14,15 +14,20 @@ import dejanLiQr from './assets/dejan-li-qr.svg';
 import dejanXQr from './assets/dejan-x-qr.svg';
 import ivoLiQr from './assets/ivo-li-qr.svg';
 import ivoXQr from './assets/ivo-x-qr.svg';
+import katkaLiQr from './assets/katka-li-qr.svg';
 import kornelLiQr from './assets/kornel-li-qr.svg';
 import kornelXQr from './assets/kornel-x-qr.svg';
+import marianaLiQr from './assets/mariana-li-qr.svg';
 import logoBetterstack from './assets/logo-betterstack.svg';
 import logoIpfabric from './assets/logo-ipfabric.svg';
 import logoMergit from './assets/logo-mergit.svg';
 import logoSpacexai from './assets/logo-spacexai.png';
+import photoChin from './assets/photo-chin.jpg';
 import photoDejan from './assets/photo-dejan.jpg';
 import photoIvo from './assets/photo-ivo.jpg';
+import photoKatka from './assets/photo-katka.jpg';
 import photoKornel from './assets/photo-kornel.jpg';
+import photoMariana from './assets/photo-mariana.jpg';
 import photoPavel from './assets/photo-pavel.jpg';
 import photoPetr from './assets/photo-petr.jpg';
 
@@ -694,12 +699,14 @@ const CrewCard = ({
   name,
   photo,
   initials,
+  role = 'SpaceXAI Ambassador',
   links,
 }: {
   n: string;
   name: string;
   photo?: string;
   initials: string;
+  role?: string;
   links?: CrewLink[];
 }) => (
   <div
@@ -755,7 +762,7 @@ const CrewCard = ({
           paddingTop: 8,
         }}
       >
-        SpaceXAI Ambassador
+        {role}
       </span>
     </div>
     {links?.length ? (
@@ -799,21 +806,22 @@ const Crew: Page = () => (
         fontFamily: 'var(--osd-font-display)',
         fontSize: 58,
         fontWeight: 800,
-        margin: '12px 0 28px',
+        margin: '8px 0 16px',
         lineHeight: 1.05,
       }}
     >
-      SpaceXAI crew today.
+      <ScrambleText text="Hosting Crew" delay={160} />
     </h2>
     <div
       style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
-        gap: 24,
+        gap: 16,
         flex: 1,
         maxWidth: 1680,
         minHeight: 0,
-        alignContent: 'start',
+        alignContent: 'stretch',
+        alignItems: 'stretch',
       }}
     >
       <CrewCard
@@ -833,6 +841,7 @@ const Crew: Page = () => (
       <CrewCard
         n="02"
         name="Chin Man Yeung"
+        photo={photoChin}
         initials="CY"
         links={[
           { label: 'X', src: chinXQr, href: 'https://x.com/busyxin' },
@@ -868,6 +877,34 @@ const Crew: Page = () => (
             label: 'LI',
             src: ivoLiQr,
             href: 'https://www.linkedin.com/in/ivoklimsa',
+          },
+        ]}
+      />
+      <CrewCard
+        n="05"
+        name="Mariana Ecegiova"
+        photo={photoMariana}
+        initials="ME"
+        role="IPFabric"
+        links={[
+          {
+            label: 'LI',
+            src: marianaLiQr,
+            href: 'https://www.linkedin.com/in/marianaecegiova',
+          },
+        ]}
+      />
+      <CrewCard
+        n="06"
+        name="Katka Kolarova"
+        photo={photoKatka}
+        initials="KK"
+        role="Mergit"
+        links={[
+          {
+            label: 'LI',
+            src: katkaLiQr,
+            href: 'https://www.linkedin.com/in/kate%C5%99ina-kol%C3%A1%C5%99ov%C3%A1-871520a6/',
           },
         ]}
       />
