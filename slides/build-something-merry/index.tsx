@@ -22,6 +22,7 @@ import logoBetterstack from './assets/logo-betterstack.svg';
 import logoIpfabric from './assets/logo-ipfabric.svg';
 import logoMergit from './assets/logo-mergit.svg';
 import logoSpacexai from './assets/logo-spacexai.png';
+import photoChin from './assets/photo-chin.jpg';
 import photoDejan from './assets/photo-dejan.jpg';
 import photoIvo from './assets/photo-ivo.jpg';
 import photoKatka from './assets/photo-katka.jpg';
@@ -840,6 +841,7 @@ const Crew: Page = () => (
       <CrewCard
         n="02"
         name="Chin Man Yeung"
+        photo={photoChin}
         initials="CY"
         links={[
           { label: 'X', src: chinXQr, href: 'https://x.com/busyxin' },
