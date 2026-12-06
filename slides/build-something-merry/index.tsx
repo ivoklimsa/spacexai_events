@@ -16,6 +16,10 @@ import ivoLiQr from './assets/ivo-li-qr.svg';
 import ivoXQr from './assets/ivo-x-qr.svg';
 import kornelLiQr from './assets/kornel-li-qr.svg';
 import kornelXQr from './assets/kornel-x-qr.svg';
+import logoBetterstack from './assets/logo-betterstack.svg';
+import logoIpfabric from './assets/logo-ipfabric.svg';
+import logoMergit from './assets/logo-mergit.svg';
+import logoSpacexai from './assets/logo-spacexai.png';
 
 export const design: DesignSystem = {
   palette: { bg: '#14120b', text: '#edecec', accent: '#f54e00' },
@@ -358,7 +362,7 @@ const Opening: Page = () => {
           ...fade(80),
         }}
       >
-        09 . 12 . 2026 · PRAGUE · IP FABRIC
+        09 . 12 . 2026 · PRAGUE · IPFABRIC
       </span>
       <h1
         style={{
@@ -441,7 +445,7 @@ const Agenda: Page = () => {
         <AgendaRow
           time="19:00"
           label="Afterparty"
-          sub="Sponsored by Better Stack"
+          sub="Sponsored by BetterStack"
           accent
         />
       </div>
@@ -541,19 +545,19 @@ const Jury: Page = () => (
       <JuryCard
         n="01"
         name="Pavel Bykov"
-        role="CEO, IP Fabric"
+        role="CEO, IPFabric"
         intro="Hosts the venue"
       />
       <JuryCard
         n="02"
         name="Petr Podrouzek"
-        role="CTO, IP Fabric"
+        role="CTO, IPFabric"
         intro="Leads the craft"
       />
       <JuryCard
         n="03"
-        name="Better Stack"
-        role="Product Engineer, Better Stack"
+        name="BetterStack"
+        role="Product Engineer, BetterStack"
         intro="Name TBA soon"
       />
     </div>
@@ -778,12 +782,54 @@ const Crew: Page = () => (
   </div>
 );
 
-const SponsorCard = ({
+const PartnerLogo = ({
+  src,
+  alt,
+  height = 48,
+}: {
+  src: string;
+  alt: string;
+  height?: number;
+}) => (
+  <div
+    style={{
+      height: 72,
+      minWidth: 160,
+      maxWidth: 280,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'flex-start',
+      padding: '12px 16px',
+      boxSizing: 'border-box',
+      background: 'rgb(237 236 236 / 0.06)',
+      borderRadius: 10,
+      border: `1px solid ${line}`,
+    }}
+  >
+    <img
+      src={src}
+      alt={alt}
+      style={{
+        height,
+        width: 'auto',
+        maxWidth: '100%',
+        objectFit: 'contain',
+        display: 'block',
+      }}
+    />
+  </div>
+);
+
+const PartnerCard = ({
   n,
   name,
+  logo,
+  logoHeight,
 }: {
   n: string;
   name: string;
+  logo: string;
+  logoHeight?: number;
 }) => (
   <div
     style={{
@@ -791,11 +837,11 @@ const SponsorCard = ({
       background: panel,
       border: `1px solid ${line}`,
       borderRadius: 14,
-      padding: '40px 36px',
+      padding: '36px 36px',
       display: 'flex',
       flexDirection: 'column',
-      gap: 16,
-      minHeight: 220,
+      gap: 18,
+      minHeight: 240,
     }}
   >
     <Corners inset={12} />
@@ -809,9 +855,19 @@ const SponsorCard = ({
     >
       {n}
     </span>
-    <span style={{ fontSize: 44, fontWeight: 700, lineHeight: 1.15 }}>
-      {name}
-    </span>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 24,
+        flexWrap: 'wrap',
+      }}
+    >
+      <PartnerLogo src={logo} alt={`${name} logo`} height={logoHeight ?? 44} />
+      <span style={{ fontSize: 44, fontWeight: 700, lineHeight: 1.15 }}>
+        {name}
+      </span>
+    </div>
     <span
       style={{
         fontFamily: mono,
@@ -821,12 +877,12 @@ const SponsorCard = ({
         marginTop: 'auto',
       }}
     >
-      sponsor
+      partner
     </span>
   </div>
 );
 
-const Thanks: Page = () => (
+const Partners: Page = () => (
   <div
     style={{
       ...canvas,
@@ -837,7 +893,7 @@ const Thanks: Page = () => (
     }}
   >
     <Corners inset={14} />
-    <Eyebrow>thanks</Eyebrow>
+    <Eyebrow>partners</Eyebrow>
     <h2
       style={{
         fontFamily: 'var(--osd-font-display)',
@@ -847,7 +903,7 @@ const Thanks: Page = () => (
         lineHeight: 1.05,
       }}
     >
-      Sponsors tonight.
+      Partners tonight.
     </h2>
     <div
       style={{
@@ -859,10 +915,20 @@ const Thanks: Page = () => (
         alignContent: 'start',
       }}
     >
-      <SponsorCard n="01" name="SpaceXAI" />
-      <SponsorCard n="02" name="IP Fabric" />
-      <SponsorCard n="03" name="Better Stack" />
-      <SponsorCard n="04" name="Mergit" />
+      <PartnerCard
+        n="01"
+        name="SpaceXAI"
+        logo={logoSpacexai}
+        logoHeight={52}
+      />
+      <PartnerCard n="02" name="IPFabric" logo={logoIpfabric} logoHeight={36} />
+      <PartnerCard
+        n="03"
+        name="BetterStack"
+        logo={logoBetterstack}
+        logoHeight={34}
+      />
+      <PartnerCard n="04" name="Mergit" logo={logoMergit} logoHeight={48} />
     </div>
     <Footer />
   </div>
@@ -1246,6 +1312,176 @@ const ScrambleQR = ({
   );
 };
 
+const HelpRow = ({
+  n,
+  name,
+  detail,
+  logo,
+  logoHeight,
+  delayMs,
+}: {
+  n: string;
+  name: string;
+  detail: string;
+  logo: string;
+  logoHeight?: number;
+  delayMs: number;
+}) => {
+  const reduced = usePrefersReducedMotion();
+  const fade: CSSProperties = reduced
+    ? {}
+    : {
+        animation: 'merryFadeUp 0.55s cubic-bezier(0,0,0.2,1) both',
+        animationDelay: `${delayMs}ms`,
+      };
+
+  return (
+    <div
+      className="merry-fade"
+      style={{
+        display: 'grid',
+        gridTemplateColumns: '220px 120px 1fr',
+        gap: 28,
+        alignItems: 'center',
+        padding: '22px 0',
+        borderBottom: `1px solid ${line}`,
+        ...fade,
+      }}
+    >
+      <span
+        style={{
+          fontFamily: mono,
+          fontSize: 22,
+          color: 'var(--osd-accent)',
+          letterSpacing: '0.06em',
+        }}
+      >
+        {n}
+      </span>
+      <div
+        style={{
+          height: 64,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'flex-start',
+        }}
+      >
+        <img
+          src={logo}
+          alt=""
+          aria-hidden
+          style={{
+            height: logoHeight ?? 40,
+            width: 'auto',
+            maxWidth: 110,
+            objectFit: 'contain',
+            display: 'block',
+          }}
+        />
+      </div>
+      <div>
+        <div style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.2 }}>
+          {name}
+        </div>
+        <div
+          style={{
+            fontSize: 26,
+            color: muted,
+            marginTop: 6,
+            lineHeight: 1.35,
+          }}
+        >
+          {detail}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const AskForHelp: Page = () => {
+  const reduced = usePrefersReducedMotion();
+  const fade = (delayMs: number): CSSProperties =>
+    reduced
+      ? {}
+      : {
+          animation: 'merryFadeUp 0.55s cubic-bezier(0,0,0.2,1) both',
+          animationDelay: `${delayMs}ms`,
+        };
+
+  return (
+    <div
+      style={{
+        ...canvas,
+        padding: pad,
+        display: 'flex',
+        flexDirection: 'column',
+        boxSizing: 'border-box',
+      }}
+    >
+      <Corners inset={14} />
+      <Eyebrow>support</Eyebrow>
+      <h2
+        style={{
+          fontFamily: 'var(--osd-font-display)',
+          fontSize: 58,
+          fontWeight: 800,
+          margin: '12px 0 16px',
+          lineHeight: 1.05,
+        }}
+      >
+        <ScrambleText text="Ask for help" delay={160} />
+      </h2>
+      <p
+        style={{
+          fontSize: 30,
+          color: muted,
+          margin: '0 0 28px',
+          maxWidth: 1400,
+          lineHeight: 1.4,
+          ...fade(420),
+        }}
+      >
+        Partners on the floor — tap them when you get stuck or want a second look.
+      </p>
+      <div style={{ flex: 1, maxWidth: 1680, minHeight: 0 }}>
+        <HelpRow
+          n="01"
+          name="Katka Kolarova · Mergit"
+          detail="Presentation polishment"
+          logo={logoMergit}
+          logoHeight={44}
+          delayMs={520}
+        />
+        <HelpRow
+          n="02"
+          name="IPFabric"
+          detail="TBD"
+          logo={logoIpfabric}
+          logoHeight={28}
+          delayMs={680}
+        />
+        <HelpRow
+          n="03"
+          name="BetterStack"
+          detail="TBD"
+          logo={logoBetterstack}
+          logoHeight={26}
+          delayMs={840}
+        />
+        <HelpRow
+          n="04"
+          name="SpaceXAI"
+          detail="Crew"
+          logo={logoSpacexai}
+          logoHeight={44}
+          delayMs={1000}
+        />
+      </div>
+      <Footer />
+    </div>
+  );
+};
+
 const CheckIn: Page = () => {
   const reduced = usePrefersReducedMotion();
   const fade = (delayMs: number): CSSProperties =>
@@ -1355,8 +1591,9 @@ export default [
   Agenda,
   Jury,
   Crew,
-  Thanks,
+  Partners,
   Format,
   Scoring,
+  AskForHelp,
   CheckIn,
 ] satisfies Page[];

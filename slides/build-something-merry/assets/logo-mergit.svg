@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mergit m" viewBox="15 95 305 207" fill="none">
+  <path id="m-body" fill="#FF4B40" d="M25 292V110H82V124C95 111 108 105 125 105C148 105 165 114 177 132C193 114 212 105 236 105C281 105 310 135 310 180V292H253V204C253 182 243 170 225 170C206 170 196 183 196 205V292H139V204C139 182 129 170 111 170C92 170 82 183 82 205V292Z"/>
+  <circle id="dot-1" fill="#17191D" cx="126" cy="216" r="14"/>
+  <circle id="dot-2" fill="#17191D" cx="240" cy="216" r="14"/>
+</svg>
