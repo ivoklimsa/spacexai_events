@@ -24,6 +24,7 @@ import logoMergit from './assets/logo-mergit.svg';
 import logoSpacexai from './assets/logo-spacexai.png';
 import photoDejan from './assets/photo-dejan.jpg';
 import photoIvo from './assets/photo-ivo.jpg';
+import photoKatka from './assets/photo-katka.jpg';
 import photoKornel from './assets/photo-kornel.jpg';
 import photoMariana from './assets/photo-mariana.jpg';
 import photoPavel from './assets/photo-pavel.jpg';
@@ -894,6 +895,7 @@ const Crew: Page = () => (
       <CrewCard
         n="06"
         name="Katka Kolarova"
+        photo={photoKatka}
         initials="KK"
         role="Mergit"
         links={[
