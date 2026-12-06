@@ -459,26 +459,29 @@ const Agenda: Page = () => {
   );
 };
 
-const PROFILE_PHOTO_SIZE = 220;
+const JURY_PHOTO_SIZE = 220;
+const CREW_PHOTO_SIZE = 96;
 
-const CrewPhoto = ({
+const ProfilePhoto = ({
   name,
   photo,
   initials,
+  size,
 }: {
   name: string;
   photo?: string;
   initials: string;
+  size: number;
 }) =>
   photo ? (
     <img
       src={photo}
       alt={name}
-      width={PROFILE_PHOTO_SIZE}
-      height={PROFILE_PHOTO_SIZE}
+      width={size}
+      height={size}
       style={{
-        width: PROFILE_PHOTO_SIZE,
-        height: PROFILE_PHOTO_SIZE,
+        width: size,
+        height: size,
         borderRadius: '50%',
         objectFit: 'cover',
         display: 'block',
@@ -491,8 +494,8 @@ const CrewPhoto = ({
     <div
       aria-label={`${name} (photo unavailable)`}
       style={{
-        width: PROFILE_PHOTO_SIZE,
-        height: PROFILE_PHOTO_SIZE,
+        width: size,
+        height: size,
         borderRadius: '50%',
         flexShrink: 0,
         display: 'flex',
@@ -501,7 +504,7 @@ const CrewPhoto = ({
         background: accentWash,
         border: `2px solid ${accentSoft}`,
         fontFamily: mono,
-        fontSize: 52,
+        fontSize: Math.round(size * 0.29),
         fontWeight: 700,
         letterSpacing: '0.06em',
         color: 'var(--osd-accent)',
@@ -555,7 +558,12 @@ const JuryCard = ({
     </span>
     <span style={{ fontSize: 22, color: muted, lineHeight: 1.3 }}>{role}</span>
     <div style={{ paddingTop: 8 }}>
-      <CrewPhoto name={name} photo={photo} initials={initials} />
+      <ProfilePhoto
+        name={name}
+        photo={photo}
+        initials={initials}
+        size={JURY_PHOTO_SIZE}
+      />
     </div>
     <span
       style={{
@@ -640,21 +648,21 @@ const CrewQr = ({
   label,
   src,
   href,
-  size = 80,
+  size = 112,
 }: CrewLink & { size?: number }) => (
   <div
     style={{
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
-      gap: 4,
+      gap: 6,
     }}
   >
     <div
       style={{
         width: size,
         height: size,
-        padding: 5,
+        padding: 6,
         boxSizing: 'border-box',
         background: '#edecec',
         borderRadius: 8,
@@ -663,15 +671,15 @@ const CrewQr = ({
       <img
         src={src}
         alt={`${label} QR — ${href}`}
-        width={size - 10}
-        height={size - 10}
+        width={size - 12}
+        height={size - 12}
         style={{ display: 'block', width: '100%', height: '100%' }}
       />
     </div>
     <span
       style={{
         fontFamily: mono,
-        fontSize: 13,
+        fontSize: 14,
         color: muted,
         letterSpacing: '0.1em',
       }}
@@ -700,21 +708,26 @@ const CrewCard = ({
       background: panel,
       border: `1px solid ${line}`,
       borderRadius: 14,
-      padding: '20px 24px',
+      padding: '28px 32px',
       display: 'flex',
       flexDirection: 'row',
       alignItems: 'stretch',
-      gap: 18,
-      minHeight: 0,
-      overflow: 'hidden',
+      gap: 20,
+      minHeight: links?.length ? 196 : 0,
     }}
   >
     <Corners inset={12} />
+    <ProfilePhoto
+      name={name}
+      photo={photo}
+      initials={initials}
+      size={CREW_PHOTO_SIZE}
+    />
     <div
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 8,
+        gap: 12,
         flex: 1,
         minWidth: 0,
       }}
@@ -722,27 +735,24 @@ const CrewCard = ({
       <span
         style={{
           fontFamily: mono,
-          fontSize: 16,
+          fontSize: 18,
           color: 'var(--osd-accent)',
           letterSpacing: '0.14em',
         }}
       >
         {n}
       </span>
-      <span style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.1 }}>
+      <span style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.15 }}>
         {name}
       </span>
-      <div style={{ paddingTop: 2 }}>
-        <CrewPhoto name={name} photo={photo} initials={initials} />
-      </div>
       <span
         style={{
           fontFamily: mono,
-          fontSize: 16,
+          fontSize: 20,
           color: 'var(--osd-accent)',
           letterSpacing: '0.06em',
           marginTop: 'auto',
-          paddingTop: 4,
+          paddingTop: 8,
         }}
       >
         SpaceXAI Ambassador
@@ -752,16 +762,21 @@ const CrewCard = ({
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: 'row',
           alignItems: 'center',
-          justifyContent: 'center',
-          gap: 10,
+          gap: 14,
           flexShrink: 0,
+          marginLeft: 'auto',
         }}
       >
-        {links.map((link) => (
-          <CrewQr key={link.label} {...link} size={80} />
-        ))}
+        {links.length > 1 ? (
+          <>
+            <CrewQr {...links[0]} size={104} />
+            <CrewQr {...links[1]} size={104} />
+          </>
+        ) : (
+          <CrewQr {...links[0]} size={120} />
+        )}
       </div>
     ) : null}
   </div>
@@ -784,7 +799,7 @@ const Crew: Page = () => (
         fontFamily: 'var(--osd-font-display)',
         fontSize: 58,
         fontWeight: 800,
-        margin: '10px 0 20px',
+        margin: '12px 0 28px',
         lineHeight: 1.05,
       }}
     >
@@ -794,12 +809,11 @@ const Crew: Page = () => (
       style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
-        gap: 20,
+        gap: 24,
         flex: 1,
         maxWidth: 1680,
         minHeight: 0,
-        alignContent: 'stretch',
-        alignItems: 'stretch',
+        alignContent: 'start',
       }}
     >
       <CrewCard
