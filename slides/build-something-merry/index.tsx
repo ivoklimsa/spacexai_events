@@ -791,33 +791,18 @@ const PartnerLogo = ({
   alt: string;
   height?: number;
 }) => (
-  <div
+  <img
+    src={src}
+    alt={alt}
     style={{
-      height: 72,
-      minWidth: 160,
+      height,
+      width: 'auto',
       maxWidth: 280,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'flex-start',
-      padding: '12px 16px',
-      boxSizing: 'border-box',
-      background: 'rgb(237 236 236 / 0.06)',
-      borderRadius: 10,
-      border: `1px solid ${line}`,
+      objectFit: 'contain',
+      display: 'block',
+      background: 'transparent',
     }}
-  >
-    <img
-      src={src}
-      alt={alt}
-      style={{
-        height,
-        width: 'auto',
-        maxWidth: '100%',
-        objectFit: 'contain',
-        display: 'block',
-      }}
-    />
-  </div>
+  />
 );
 
 const PartnerCard = ({
@@ -903,7 +888,7 @@ const Partners: Page = () => (
         lineHeight: 1.05,
       }}
     >
-      Partners tonight.
+      Partners today.
     </h2>
     <div
       style={{
@@ -1376,6 +1361,7 @@ const HelpRow = ({
             maxWidth: 200,
             objectFit: 'contain',
             display: 'block',
+            background: 'transparent',
           }}
         />
       </div>
