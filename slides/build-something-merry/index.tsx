@@ -826,62 +826,6 @@ const Crew: Page = () => (
     >
       <CrewCard
         n="01"
-        name="Dejan Lazeski"
-        photo={photoDejan}
-        initials="DL"
-        links={[
-          { label: 'X', src: dejanXQr, href: 'https://x.com/lazeskid' },
-          {
-            label: 'LI',
-            src: dejanLiQr,
-            href: 'https://www.linkedin.com/in/dejanlazeski/',
-          },
-        ]}
-      />
-      <CrewCard
-        n="02"
-        name="Chin Man Yeung"
-        photo={photoChin}
-        initials="CY"
-        links={[
-          { label: 'X', src: chinXQr, href: 'https://x.com/busyxin' },
-          {
-            label: 'LI',
-            src: chinLiQr,
-            href: 'https://www.linkedin.com/in/cmyeung',
-          },
-        ]}
-      />
-      <CrewCard
-        n="03"
-        name="Kornel Dubieniecki"
-        photo={photoKornel}
-        initials="KD"
-        links={[
-          { label: 'X', src: kornelXQr, href: 'https://x.com/lekterable' },
-          {
-            label: 'LI',
-            src: kornelLiQr,
-            href: 'https://www.linkedin.com/in/lekterable',
-          },
-        ]}
-      />
-      <CrewCard
-        n="04"
-        name="Ivo Klimša"
-        photo={photoIvo}
-        initials="IK"
-        links={[
-          { label: 'X', src: ivoXQr, href: 'https://x.com/IvoKlimsa' },
-          {
-            label: 'LI',
-            src: ivoLiQr,
-            href: 'https://www.linkedin.com/in/ivoklimsa',
-          },
-        ]}
-      />
-      <CrewCard
-        n="05"
         name="Mariana Ecegiova"
         photo={photoMariana}
         initials="ME"
@@ -895,7 +839,7 @@ const Crew: Page = () => (
         ]}
       />
       <CrewCard
-        n="06"
+        n="02"
         name="Katka Kolarova"
         photo={photoKatka}
         initials="KK"
@@ -905,6 +849,62 @@ const Crew: Page = () => (
             label: 'LI',
             src: katkaLiQr,
             href: 'https://www.linkedin.com/in/kate%C5%99ina-kol%C3%A1%C5%99ov%C3%A1-871520a6/',
+          },
+        ]}
+      />
+      <CrewCard
+        n="03"
+        name="Dejan Lazeski"
+        photo={photoDejan}
+        initials="DL"
+        links={[
+          { label: 'X', src: dejanXQr, href: 'https://x.com/lazeskid' },
+          {
+            label: 'LI',
+            src: dejanLiQr,
+            href: 'https://www.linkedin.com/in/dejanlazeski/',
+          },
+        ]}
+      />
+      <CrewCard
+        n="04"
+        name="Chin Man Yeung"
+        photo={photoChin}
+        initials="CY"
+        links={[
+          { label: 'X', src: chinXQr, href: 'https://x.com/busyxin' },
+          {
+            label: 'LI',
+            src: chinLiQr,
+            href: 'https://www.linkedin.com/in/cmyeung',
+          },
+        ]}
+      />
+      <CrewCard
+        n="05"
+        name="Kornel Dubieniecki"
+        photo={photoKornel}
+        initials="KD"
+        links={[
+          { label: 'X', src: kornelXQr, href: 'https://x.com/lekterable' },
+          {
+            label: 'LI',
+            src: kornelLiQr,
+            href: 'https://www.linkedin.com/in/lekterable',
+          },
+        ]}
+      />
+      <CrewCard
+        n="06"
+        name="Ivo Klimša"
+        photo={photoIvo}
+        initials="IK"
+        links={[
+          { label: 'X', src: ivoXQr, href: 'https://x.com/IvoKlimsa' },
+          {
+            label: 'LI',
+            src: ivoLiQr,
+            href: 'https://www.linkedin.com/in/ivoklimsa',
           },
         ]}
       />
