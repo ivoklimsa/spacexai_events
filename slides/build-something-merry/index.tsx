@@ -20,6 +20,9 @@ import logoBetterstack from './assets/logo-betterstack.svg';
 import logoIpfabric from './assets/logo-ipfabric.svg';
 import logoMergit from './assets/logo-mergit.svg';
 import logoSpacexai from './assets/logo-spacexai.png';
+import photoDejan from './assets/photo-dejan.jpg';
+import photoIvo from './assets/photo-ivo.jpg';
+import photoKornel from './assets/photo-kornel.jpg';
 
 export const design: DesignSystem = {
   palette: { bg: '#14120b', text: '#edecec', accent: '#f54e00' },
@@ -612,13 +615,69 @@ const CrewQr = ({
   </div>
 );
 
+const CREW_PHOTO_SIZE = 96;
+
+const CrewPhoto = ({
+  name,
+  photo,
+  initials,
+}: {
+  name: string;
+  photo?: string;
+  initials: string;
+}) =>
+  photo ? (
+    <img
+      src={photo}
+      alt={name}
+      width={CREW_PHOTO_SIZE}
+      height={CREW_PHOTO_SIZE}
+      style={{
+        width: CREW_PHOTO_SIZE,
+        height: CREW_PHOTO_SIZE,
+        borderRadius: '50%',
+        objectFit: 'cover',
+        display: 'block',
+        flexShrink: 0,
+        border: `2px solid ${accentSoft}`,
+        background: panel,
+      }}
+    />
+  ) : (
+    <div
+      aria-label={`${name} (photo unavailable)`}
+      style={{
+        width: CREW_PHOTO_SIZE,
+        height: CREW_PHOTO_SIZE,
+        borderRadius: '50%',
+        flexShrink: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: accentWash,
+        border: `2px solid ${accentSoft}`,
+        fontFamily: mono,
+        fontSize: 28,
+        fontWeight: 700,
+        letterSpacing: '0.06em',
+        color: 'var(--osd-accent)',
+      }}
+    >
+      {initials}
+    </div>
+  );
+
 const CrewCard = ({
   n,
   name,
+  photo,
+  initials,
   links,
 }: {
   n: string;
   name: string;
+  photo?: string;
+  initials: string;
   links?: CrewLink[];
 }) => (
   <div
@@ -636,6 +695,7 @@ const CrewCard = ({
     }}
   >
     <Corners inset={12} />
+    <CrewPhoto name={name} photo={photo} initials={initials} />
     <div
       style={{
         display: 'flex',
@@ -732,6 +792,8 @@ const Crew: Page = () => (
       <CrewCard
         n="01"
         name="Dejan Lazeski"
+        photo={photoDejan}
+        initials="DL"
         links={[
           { label: 'X', src: dejanXQr, href: 'https://x.com/lazeskid' },
           {
@@ -744,6 +806,7 @@ const Crew: Page = () => (
       <CrewCard
         n="02"
         name="Chin Man Yeung"
+        initials="CY"
         links={[
           { label: 'X', src: chinXQr, href: 'https://x.com/busyxin' },
           {
@@ -756,6 +819,8 @@ const Crew: Page = () => (
       <CrewCard
         n="03"
         name="Kornel Dubieniecki"
+        photo={photoKornel}
+        initials="KD"
         links={[
           { label: 'X', src: kornelXQr, href: 'https://x.com/lekterable' },
           {
@@ -768,6 +833,8 @@ const Crew: Page = () => (
       <CrewCard
         n="04"
         name="Ivo Klimša"
+        photo={photoIvo}
+        initials="IK"
         links={[
           { label: 'X', src: ivoXQr, href: 'https://x.com/IvoKlimsa' },
           {
