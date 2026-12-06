@@ -23,6 +23,8 @@ import logoSpacexai from './assets/logo-spacexai.png';
 import photoDejan from './assets/photo-dejan.jpg';
 import photoIvo from './assets/photo-ivo.jpg';
 import photoKornel from './assets/photo-kornel.jpg';
+import photoPavel from './assets/photo-pavel.jpg';
+import photoPetr from './assets/photo-petr.jpg';
 
 export const design: DesignSystem = {
   palette: { bg: '#14120b', text: '#edecec', accent: '#f54e00' },
@@ -457,16 +459,72 @@ const Agenda: Page = () => {
   );
 };
 
+const CREW_PHOTO_SIZE = 96;
+
+const CrewPhoto = ({
+  name,
+  photo,
+  initials,
+}: {
+  name: string;
+  photo?: string;
+  initials: string;
+}) =>
+  photo ? (
+    <img
+      src={photo}
+      alt={name}
+      width={CREW_PHOTO_SIZE}
+      height={CREW_PHOTO_SIZE}
+      style={{
+        width: CREW_PHOTO_SIZE,
+        height: CREW_PHOTO_SIZE,
+        borderRadius: '50%',
+        objectFit: 'cover',
+        display: 'block',
+        flexShrink: 0,
+        border: `2px solid ${accentSoft}`,
+        background: panel,
+      }}
+    />
+  ) : (
+    <div
+      aria-label={`${name} (photo unavailable)`}
+      style={{
+        width: CREW_PHOTO_SIZE,
+        height: CREW_PHOTO_SIZE,
+        borderRadius: '50%',
+        flexShrink: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: accentWash,
+        border: `2px solid ${accentSoft}`,
+        fontFamily: mono,
+        fontSize: 28,
+        fontWeight: 700,
+        letterSpacing: '0.06em',
+        color: 'var(--osd-accent)',
+      }}
+    >
+      {initials}
+    </div>
+  );
+
 const JuryCard = ({
   n,
   name,
   role,
   intro,
+  photo,
+  initials,
 }: {
   n: string;
   name: string;
   role: string;
   intro: string;
+  photo?: string;
+  initials: string;
 }) => (
   <div
     style={{
@@ -477,25 +535,47 @@ const JuryCard = ({
       padding: '36px 40px',
       display: 'flex',
       flexDirection: 'column',
-      gap: 14,
+      gap: 18,
       minHeight: 0,
     }}
   >
     <Corners inset={12} />
-    <span
+    <div
       style={{
-        fontFamily: mono,
-        fontSize: 18,
-        color: 'var(--osd-accent)',
-        letterSpacing: '0.14em',
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: 20,
       }}
     >
-      {n}
-    </span>
-    <span style={{ fontSize: 40, fontWeight: 700, lineHeight: 1.15 }}>
-      {name}
-    </span>
-    <span style={{ fontSize: 26, color: muted, lineHeight: 1.35 }}>{role}</span>
+      <CrewPhoto name={name} photo={photo} initials={initials} />
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 10,
+          flex: 1,
+          minWidth: 0,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: mono,
+            fontSize: 18,
+            color: 'var(--osd-accent)',
+            letterSpacing: '0.14em',
+          }}
+        >
+          {n}
+        </span>
+        <span style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.15 }}>
+          {name}
+        </span>
+        <span style={{ fontSize: 24, color: muted, lineHeight: 1.35 }}>
+          {role}
+        </span>
+      </div>
+    </div>
     <span
       style={{
         fontFamily: mono,
@@ -550,18 +630,23 @@ const Jury: Page = () => (
         name="Pavel Bykov"
         role="CEO, IPFabric"
         intro="Hosts the venue"
+        photo={photoPavel}
+        initials="PB"
       />
       <JuryCard
         n="02"
         name="Petr Podrouzek"
         role="CTO, IPFabric"
         intro="Leads the craft"
+        photo={photoPetr}
+        initials="PP"
       />
       <JuryCard
         n="03"
         name="BetterStack"
         role="Product Engineer, BetterStack"
         intro="Name TBA soon"
+        initials="BS"
       />
     </div>
     <Footer />
@@ -614,58 +699,6 @@ const CrewQr = ({
     </span>
   </div>
 );
-
-const CREW_PHOTO_SIZE = 96;
-
-const CrewPhoto = ({
-  name,
-  photo,
-  initials,
-}: {
-  name: string;
-  photo?: string;
-  initials: string;
-}) =>
-  photo ? (
-    <img
-      src={photo}
-      alt={name}
-      width={CREW_PHOTO_SIZE}
-      height={CREW_PHOTO_SIZE}
-      style={{
-        width: CREW_PHOTO_SIZE,
-        height: CREW_PHOTO_SIZE,
-        borderRadius: '50%',
-        objectFit: 'cover',
-        display: 'block',
-        flexShrink: 0,
-        border: `2px solid ${accentSoft}`,
-        background: panel,
-      }}
-    />
-  ) : (
-    <div
-      aria-label={`${name} (photo unavailable)`}
-      style={{
-        width: CREW_PHOTO_SIZE,
-        height: CREW_PHOTO_SIZE,
-        borderRadius: '50%',
-        flexShrink: 0,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: accentWash,
-        border: `2px solid ${accentSoft}`,
-        fontFamily: mono,
-        fontSize: 28,
-        fontWeight: 700,
-        letterSpacing: '0.06em',
-        color: 'var(--osd-accent)',
-      }}
-    >
-      {initials}
-    </div>
-  );
 
 const CrewCard = ({
   n,
