@@ -1086,7 +1086,7 @@ const CrewCard = ({
   name,
   photo,
   initials,
-  role = 'SpaceXSi Ambassador',
+  role = 'Grok Build Ambassador',
   links,
 }: {
   n: string;
