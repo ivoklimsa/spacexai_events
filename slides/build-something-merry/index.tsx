@@ -774,77 +774,43 @@ const CommunityUpdate: Page = () => (
         display: 'grid',
         gridTemplateColumns: '1.15fr 0.85fr',
         gap: 36,
-        flex: 1,
         maxWidth: 1680,
-        minHeight: 0,
-        alignContent: 'start',
+        width: '100%',
+        alignItems: 'start',
       }}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-        <div>
-          <span
-            style={{
-              fontFamily: mono,
-              fontSize: 18,
-              color: 'var(--osd-accent)',
-              letterSpacing: '0.14em',
-            }}
-          >
-            2027 PLANS
-          </span>
-          <p
-            style={{
-              fontSize: 32,
-              fontWeight: 700,
-              lineHeight: 1.35,
-              margin: '14px 0 0',
-            }}
-          >
-            At least one event each quarter — Meetup, Hackathon, or Workshop.
-          </p>
-          <p
-            style={{
-              fontSize: 28,
-              color: muted,
-              lineHeight: 1.45,
-              margin: '16px 0 0',
-            }}
-          >
-            Focus stays on the Grok family (Build & Bot). We are expanding
-            events to Brno.
-          </p>
-        </div>
-        <div
+      <div>
+        <span
           style={{
-            marginTop: 'auto',
-            padding: '24px 28px',
-            borderRadius: 14,
-            background: accentWash,
-            border: `1px solid ${accentSoft}`,
+            fontFamily: mono,
+            fontSize: 18,
+            color: 'var(--osd-accent)',
+            letterSpacing: '0.14em',
           }}
         >
-          <span
-            style={{
-              fontFamily: mono,
-              fontSize: 18,
-              color: 'var(--osd-accent)',
-              letterSpacing: '0.14em',
-            }}
-          >
-            2026 IN A NUTSHELL · 6 EVENTS
-          </span>
-          <p
-            style={{
-              fontSize: 26,
-              lineHeight: 1.45,
-              margin: '12px 0 0',
-              color: 'var(--osd-text)',
-            }}
-          >
-            1 Café Cursor · 2 Cursor meetups · 2 Cursor hackathons · GrokBot
-            workshop
-          </p>
-        </div>
+          2027 PLANS
+        </span>
+        <p
+          style={{
+            fontSize: 32,
+            fontWeight: 700,
+            lineHeight: 1.35,
+            margin: '14px 0 0',
+          }}
+        >
+          At least one event each quarter — Meetup, Hackathon, or Workshop.
+        </p>
+        <p
+          style={{
+            fontSize: 28,
+            color: muted,
+            lineHeight: 1.45,
+            margin: '16px 0 0',
+          }}
+        >
+          Focus stays on the Grok family (Build & Bot). We are expanding events
+          to Brno.
+        </p>
       </div>
       <div
         style={{
@@ -852,7 +818,6 @@ const CommunityUpdate: Page = () => (
           gridTemplateColumns: '1fr 1fr',
           gap: 18,
           minHeight: 0,
-          alignSelf: 'stretch',
         }}
       >
         {(
@@ -911,16 +876,48 @@ const CommunityUpdate: Page = () => (
         ))}
       </div>
     </div>
+    <div
+      style={{
+        marginTop: 36,
+        maxWidth: 1680,
+        width: '100%',
+        padding: '32px 40px',
+        borderRadius: 14,
+        background: accentWash,
+        border: `1px solid ${accentSoft}`,
+        boxSizing: 'border-box',
+      }}
+    >
+      <span
+        style={{
+          fontFamily: mono,
+          fontSize: 22,
+          color: 'var(--osd-accent)',
+          letterSpacing: '0.14em',
+        }}
+      >
+        2026 IN A NUTSHELL · 6 EVENTS
+      </span>
+      <p
+        style={{
+          fontSize: 34,
+          fontWeight: 700,
+          lineHeight: 1.4,
+          margin: '14px 0 0',
+          color: 'var(--osd-text)',
+        }}
+      >
+        1 Café Cursor · 2 Cursor meetups · 2 Cursor hackathons · GrokBot
+        workshop
+      </p>
+    </div>
     <p
       style={{
-        fontSize: 34,
+        fontSize: 40,
         fontWeight: 700,
-        lineHeight: 1.35,
-        marginTop: 'auto',
-        marginBottom: 0,
-        marginLeft: 'auto',
-        marginRight: 'auto',
-        maxWidth: 1280,
+        lineHeight: 1.3,
+        margin: '28px auto 0',
+        maxWidth: 1400,
         color: 'var(--osd-text)',
         textAlign: 'center',
         paddingBottom: 56,
