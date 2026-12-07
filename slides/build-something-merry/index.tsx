@@ -848,52 +848,89 @@ const CommunityUpdate: Page = () => (
       </div>
       <div
         style={{
-          position: 'relative',
-          background: panel,
-          border: `1px solid ${line}`,
-          borderRadius: 14,
-          padding: '36px 32px',
           display: 'flex',
           flexDirection: 'column',
-          gap: 24,
+          gap: 20,
           minHeight: 0,
         }}
       >
-        <Corners inset={12} />
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 18,
-            color: 'var(--osd-accent)',
-            letterSpacing: '0.14em',
-          }}
-        >
-          SUBSCRIBE
-        </span>
-        <p style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.3, margin: 0 }}>
-          Scan for Prague and Brno calendars.
-        </p>
         <div
           style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: 24,
-            marginTop: 'auto',
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: 18,
+            flex: 1,
+            minHeight: 0,
           }}
         >
-          <AgendaQr
-            matrix={PRAGUE_CALENDAR_QR}
-            href={PRAGUE_CALENDAR_URL}
-            size={168}
-            caption="PRAGUE"
-          />
-          <AgendaQr
-            matrix={BRNO_CALENDAR_QR}
-            href={BRNO_CALENDAR_URL}
-            size={168}
-            caption="BRNO"
-          />
+          {(
+            [
+              {
+                city: 'PRAGUE',
+                matrix: PRAGUE_CALENDAR_QR,
+                href: PRAGUE_CALENDAR_URL,
+              },
+              {
+                city: 'BRNO',
+                matrix: BRNO_CALENDAR_QR,
+                href: BRNO_CALENDAR_URL,
+              },
+            ] as const
+          ).map(({ city, matrix, href }) => (
+            <div
+              key={city}
+              style={{
+                position: 'relative',
+                background: panel,
+                border: `1px solid ${line}`,
+                borderRadius: 14,
+                padding: '28px 22px 24px',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 16,
+                minHeight: 0,
+              }}
+            >
+              <Corners inset={10} />
+              <span
+                style={{
+                  fontFamily: mono,
+                  fontSize: 16,
+                  color: 'var(--osd-accent)',
+                  letterSpacing: '0.14em',
+                }}
+              >
+                SUBSCRIBE
+              </span>
+              <p
+                style={{
+                  fontSize: 26,
+                  fontWeight: 700,
+                  lineHeight: 1.2,
+                  margin: 0,
+                  textAlign: 'center',
+                }}
+              >
+                {city}
+              </p>
+              <AgendaQr matrix={matrix} href={href} size={152} caption="CALENDAR" />
+            </div>
+          ))}
         </div>
+        <p
+          style={{
+            fontSize: 22,
+            lineHeight: 1.4,
+            margin: 0,
+            color: muted,
+            textAlign: 'center',
+          }}
+        >
+          We can't create such a great local community without you!
+          <br />
+          We have 877 members and we keep growing.
+        </p>
       </div>
     </div>
     <Footer />
