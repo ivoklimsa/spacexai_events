@@ -332,23 +332,131 @@ const Footer = () => {
   );
 };
 
+const AFTERPARTY_URL = 'https://www.vinohradskypivovar.cz/en/korunni/';
+
+const AFTERPARTY_QR = [
+  '0000000000000000000000000000000000000',
+  '0000000000000000000000000000000000000',
+  '0011111110101101000110001000111111100',
+  '0010000010111101101011011010100000100',
+  '0010111010101001111000010100101110100',
+  '0010111010000010101010101010101110100',
+  '0010111010101000011000000010101110100',
+  '0010000010001101011011001100100000100',
+  '0011111110101010101010101010111111100',
+  '0000000000010111111000001010000000000',
+  '0010011111110000001100100101001011100',
+  '0000001101000011110101011100001110000',
+  '0010001010101001010000101111001110100',
+  '0011101000100101010010111001110010100',
+  '0010101011101011010101010010110001000',
+  '0001111101001000100111110100010100000',
+  '0011111010000001110011100010100100000',
+  '0000001001101001001000101101000110100',
+  '0010001110101101011000101011111100000',
+  '0001111100011110010101101011101011100',
+  '0011011110010101110111011101110110100',
+  '0010000100100110111001101101001110000',
+  '0010111010000010001011011010010101000',
+  '0011101001000110000000010101011110000',
+  '0010011111010011100111101111101011100',
+  '0010100000111010110111100001110011000',
+  '0011000111000101101000100011111100000',
+  '0000000000110001011110010110001011000',
+  '0011111110111101011101000110101010000',
+  '0010000010111001010111111110001110000',
+  '0010111010110010011100011111111001000',
+  '0010111010100100101010011001010000100',
+  '0010111010001111010111011010011101100',
+  '0010000010010101000001100000111011100',
+  '0011111110101110010101100110011000000',
+  '0000000000000000000000000000000000000',
+  '0000000000000000000000000000000000000',
+] as const;
+
+const AgendaQr = ({
+  matrix,
+  href,
+  size = 104,
+}: {
+  matrix: readonly string[];
+  href: string;
+  size?: number;
+}) => {
+  const n = matrix.length;
+  const cell = size / n;
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 6,
+      }}
+    >
+      <div
+        role="img"
+        aria-label={`QR code linking to ${href}`}
+        style={{
+          width: size,
+          height: size,
+          background: '#edecec',
+          position: 'relative',
+          borderRadius: 8,
+          overflow: 'hidden',
+        }}
+      >
+        {matrix.map((row, y) =>
+          row.split('').map((bit, x) =>
+            bit === '1' ? (
+              <div
+                key={`${x}-${y}`}
+                style={{
+                  position: 'absolute',
+                  left: x * cell,
+                  top: y * cell,
+                  width: cell,
+                  height: cell,
+                  background: '#14120b',
+                }}
+              />
+            ) : null,
+          ),
+        )}
+      </div>
+      <span
+        style={{
+          fontFamily: mono,
+          fontSize: 14,
+          color: muted,
+          letterSpacing: '0.1em',
+        }}
+      >
+        WEB
+      </span>
+    </div>
+  );
+};
+
 const AgendaRow = ({
   time,
   label,
   sub,
   accent,
+  qr,
 }: {
   time: string;
   label: string;
-  sub?: string;
+  sub?: ReactNode;
   accent?: boolean;
+  qr?: { matrix: readonly string[]; href: string };
 }) => (
   <div
     style={{
       display: 'grid',
-      gridTemplateColumns: '220px 1fr',
+      gridTemplateColumns: qr ? '220px 1fr auto' : '220px 1fr',
       gap: 32,
-      alignItems: 'baseline',
+      alignItems: qr ? 'center' : 'baseline',
       padding: '22px 0',
       borderBottom: `1px solid ${line}`,
     }}
@@ -380,6 +488,7 @@ const AgendaRow = ({
         </div>
       ) : null}
     </div>
+    {qr ? <AgendaQr matrix={qr.matrix} href={qr.href} /> : null}
   </div>
 );
 
@@ -725,8 +834,16 @@ const Agenda: Page = () => {
         <AgendaRow
           time="19:00"
           label="Afterparty"
-          sub="Sponsored by BetterStack"
+          sub={
+            <>
+              Sponsored by BetterStack
+              <br />
+              Vinohradsky pivovar · Korunni 2506/106, 101 00 Prague
+              10-Vinohrady
+            </>
+          }
           accent
+          qr={{ matrix: AFTERPARTY_QR, href: AFTERPARTY_URL }}
         />
       </div>
       <Footer />
