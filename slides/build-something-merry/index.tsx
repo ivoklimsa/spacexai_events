@@ -98,12 +98,60 @@ const MOTION_CSS = `
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes merrySnow {
+  0% { transform: translateY(-24px); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translateY(1100px); opacity: 0.15; }
+}
+@keyframes merryTwinkle {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 1; }
+}
+@keyframes merrySantaFly {
+  0% { transform: translate(1620px, -190px) rotate(-12deg); opacity: 0; }
+  8% { opacity: 1; }
+  38% { transform: translate(980px, 18px) rotate(-8deg); opacity: 1; }
+  68% { transform: translate(360px, 70px) rotate(-4deg); opacity: 1; }
+  100% { transform: translate(24px, 760px) rotate(0deg); opacity: 1; }
+}
+@keyframes merrySantaBob {
+  0%, 100% { transform: translate(24px, 760px) rotate(0deg); }
+  50% { transform: translate(24px, 744px) rotate(-1.2deg); }
+}
+.merry-snow {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  animation-name: merrySnow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.merry-twinkle {
+  animation: merryTwinkle 1.8s ease-in-out infinite;
+}
+.merry-santa {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  pointer-events: none;
+  animation:
+    merrySantaFly 5.6s cubic-bezier(0.22, 0.61, 0.36, 1) both,
+    merrySantaBob 2.8s ease-in-out 5.6s infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .merry-fade {
+  .merry-fade,
+  .merry-snow,
+  .merry-twinkle,
+  .merry-santa {
     animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
   }
+  .merry-santa {
+    transform: translate(24px, 760px) !important;
+    opacity: 1 !important;
+  }
+  .merry-twinkle { opacity: 0.85 !important; }
 }
 `;
 
@@ -284,23 +332,131 @@ const Footer = () => {
   );
 };
 
+const AFTERPARTY_URL = 'https://www.vinohradskypivovar.cz/en/korunni/';
+
+const AFTERPARTY_QR = [
+  '0000000000000000000000000000000000000',
+  '0000000000000000000000000000000000000',
+  '0011111110101101000110001000111111100',
+  '0010000010111101101011011010100000100',
+  '0010111010101001111000010100101110100',
+  '0010111010000010101010101010101110100',
+  '0010111010101000011000000010101110100',
+  '0010000010001101011011001100100000100',
+  '0011111110101010101010101010111111100',
+  '0000000000010111111000001010000000000',
+  '0010011111110000001100100101001011100',
+  '0000001101000011110101011100001110000',
+  '0010001010101001010000101111001110100',
+  '0011101000100101010010111001110010100',
+  '0010101011101011010101010010110001000',
+  '0001111101001000100111110100010100000',
+  '0011111010000001110011100010100100000',
+  '0000001001101001001000101101000110100',
+  '0010001110101101011000101011111100000',
+  '0001111100011110010101101011101011100',
+  '0011011110010101110111011101110110100',
+  '0010000100100110111001101101001110000',
+  '0010111010000010001011011010010101000',
+  '0011101001000110000000010101011110000',
+  '0010011111010011100111101111101011100',
+  '0010100000111010110111100001110011000',
+  '0011000111000101101000100011111100000',
+  '0000000000110001011110010110001011000',
+  '0011111110111101011101000110101010000',
+  '0010000010111001010111111110001110000',
+  '0010111010110010011100011111111001000',
+  '0010111010100100101010011001010000100',
+  '0010111010001111010111011010011101100',
+  '0010000010010101000001100000111011100',
+  '0011111110101110010101100110011000000',
+  '0000000000000000000000000000000000000',
+  '0000000000000000000000000000000000000',
+] as const;
+
+const AgendaQr = ({
+  matrix,
+  href,
+  size = 104,
+}: {
+  matrix: readonly string[];
+  href: string;
+  size?: number;
+}) => {
+  const n = matrix.length;
+  const cell = size / n;
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 6,
+      }}
+    >
+      <div
+        role="img"
+        aria-label={`QR code linking to ${href}`}
+        style={{
+          width: size,
+          height: size,
+          background: '#edecec',
+          position: 'relative',
+          borderRadius: 8,
+          overflow: 'hidden',
+        }}
+      >
+        {matrix.map((row, y) =>
+          row.split('').map((bit, x) =>
+            bit === '1' ? (
+              <div
+                key={`${x}-${y}`}
+                style={{
+                  position: 'absolute',
+                  left: x * cell,
+                  top: y * cell,
+                  width: cell,
+                  height: cell,
+                  background: '#14120b',
+                }}
+              />
+            ) : null,
+          ),
+        )}
+      </div>
+      <span
+        style={{
+          fontFamily: mono,
+          fontSize: 14,
+          color: muted,
+          letterSpacing: '0.1em',
+        }}
+      >
+        WEB
+      </span>
+    </div>
+  );
+};
+
 const AgendaRow = ({
   time,
   label,
   sub,
   accent,
+  qr,
 }: {
   time: string;
   label: string;
-  sub?: string;
+  sub?: ReactNode;
   accent?: boolean;
+  qr?: { matrix: readonly string[]; href: string };
 }) => (
   <div
     style={{
       display: 'grid',
-      gridTemplateColumns: '220px 1fr',
+      gridTemplateColumns: qr ? '220px 1fr auto' : '220px 1fr',
       gap: 32,
-      alignItems: 'baseline',
+      alignItems: qr ? 'center' : 'baseline',
       padding: '22px 0',
       borderBottom: `1px solid ${line}`,
     }}
@@ -332,6 +488,184 @@ const AgendaRow = ({
         </div>
       ) : null}
     </div>
+    {qr ? <AgendaQr matrix={qr.matrix} href={qr.href} /> : null}
+  </div>
+);
+
+const gold = '#f2c14e';
+const pine = '#1f6b45';
+const cranberry = '#c23b3b';
+
+const SnowFlake = ({
+  left,
+  size,
+  delay,
+  duration,
+  drift,
+}: {
+  left: number;
+  size: number;
+  delay: string;
+  duration: string;
+  drift: number;
+}) => (
+  <span
+    className="merry-snow"
+    aria-hidden
+    style={{
+      left,
+      width: size,
+      height: size,
+      animationDelay: delay,
+      animationDuration: duration,
+      opacity: 0.85,
+      boxShadow: `${drift}px 0 0 0 rgb(255 255 255 / 0.35)`,
+    }}
+  />
+);
+
+const OpeningSnow = () => (
+  <div
+    aria-hidden
+    style={{
+      position: 'absolute',
+      inset: 0,
+      overflow: 'hidden',
+      pointerEvents: 'none',
+      zIndex: 2,
+    }}
+  >
+    <SnowFlake left={80} size={6} delay="-1.2s" duration="9s" drift={10} />
+    <SnowFlake left={180} size={4} delay="-4s" duration="11s" drift={-8} />
+    <SnowFlake left={310} size={8} delay="-2.4s" duration="13s" drift={14} />
+    <SnowFlake left={460} size={5} delay="-6s" duration="10s" drift={-12} />
+    <SnowFlake left={620} size={7} delay="-0.6s" duration="12s" drift={8} />
+    <SnowFlake left={760} size={4} delay="-3.2s" duration="8.5s" drift={-6} />
+    <SnowFlake left={900} size={9} delay="-5.1s" duration="14s" drift={16} />
+    <SnowFlake left={1040} size={5} delay="-1.8s" duration="9.5s" drift={-10} />
+    <SnowFlake left={1180} size={6} delay="-7s" duration="11.5s" drift={12} />
+    <SnowFlake left={1340} size={4} delay="-2.8s" duration="8s" drift={-14} />
+    <SnowFlake left={1500} size={8} delay="-4.6s" duration="12.5s" drift={9} />
+    <SnowFlake left={1660} size={5} delay="-0.4s" duration="10.5s" drift={-8} />
+    <SnowFlake left={1800} size={7} delay="-6.4s" duration="13.5s" drift={11} />
+  </div>
+);
+
+const OpeningLights = () => (
+  <svg
+    aria-hidden
+    width="1920"
+    height="1080"
+    viewBox="0 0 1920 1080"
+    style={{
+      position: 'absolute',
+      inset: 0,
+      pointerEvents: 'none',
+      zIndex: 4,
+    }}
+  >
+    <path
+      d="M40 36 C 220 78, 380 8, 560 40 S 900 86, 1100 34 S 1500 8, 1880 42"
+      fill="none"
+      stroke={pine}
+      strokeWidth="3"
+      opacity="0.85"
+    />
+    <circle className="merry-twinkle" cx="120" cy="58" r="7" fill={cranberry} />
+    <circle className="merry-twinkle" cx="280" cy="28" r="6" fill={gold} style={{ animationDelay: '0.3s' }} />
+    <circle className="merry-twinkle" cx="460" cy="52" r="7" fill="#7dcea0" style={{ animationDelay: '0.7s' }} />
+    <circle className="merry-twinkle" cx="680" cy="24" r="6" fill={cranberry} style={{ animationDelay: '0.15s' }} />
+    <circle className="merry-twinkle" cx="900" cy="62" r="7" fill={gold} style={{ animationDelay: '0.9s' }} />
+    <circle className="merry-twinkle" cx="1120" cy="30" r="6" fill="#7dcea0" style={{ animationDelay: '0.45s' }} />
+    <circle className="merry-twinkle" cx="1340" cy="56" r="7" fill={cranberry} style={{ animationDelay: '1.1s' }} />
+    <circle className="merry-twinkle" cx="1560" cy="26" r="6" fill={gold} style={{ animationDelay: '0.2s' }} />
+    <circle className="merry-twinkle" cx="1760" cy="50" r="7" fill="#7dcea0" style={{ animationDelay: '0.6s' }} />
+    <circle className="merry-twinkle" cx="36" cy="220" r="6" fill={gold} style={{ animationDelay: '0.4s' }} />
+    <circle className="merry-twinkle" cx="36" cy="420" r="6" fill={cranberry} style={{ animationDelay: '0.8s' }} />
+    <circle className="merry-twinkle" cx="36" cy="640" r="6" fill="#7dcea0" style={{ animationDelay: '0.1s' }} />
+    <circle className="merry-twinkle" cx="1884" cy="220" r="6" fill={cranberry} style={{ animationDelay: '0.55s' }} />
+    <circle className="merry-twinkle" cx="1884" cy="440" r="6" fill={gold} style={{ animationDelay: '1s' }} />
+    <circle className="merry-twinkle" cx="1884" cy="680" r="6" fill="#7dcea0" style={{ animationDelay: '0.25s' }} />
+  </svg>
+);
+
+const SantaFlight = () => (
+  <div className="merry-santa" aria-hidden>
+    <svg width="560" height="210" viewBox="0 0 640 240">
+      <path
+        d="M575 170 C 600 150, 615 130, 630 108"
+        fill="none"
+        stroke={gold}
+        strokeWidth="2"
+        strokeDasharray="4 6"
+        opacity="0.8"
+      />
+      <circle className="merry-twinkle" cx="598" cy="148" r="3" fill={gold} />
+      <circle className="merry-twinkle" cx="618" cy="112" r="2.4" fill="#fff" style={{ animationDelay: '0.3s' }} />
+      <circle className="merry-twinkle" cx="586" cy="118" r="2.2" fill={cranberry} style={{ animationDelay: '0.7s' }} />
+      <path d="M608 92 L612 82 L616 92 L626 96 L616 100 L612 110 L608 100 L598 96 Z" fill={gold} />
+      <path d="M560 150 L564 142 L568 150 L576 154 L568 158 L564 166 L560 158 L552 154 Z" fill="#fff" opacity="0.85" />
+      <path
+        d="M70 86 C 54 64, 40 54, 24 44 M 48 68 L 34 58 M 40 60 L 30 68 M 66 78 C 80 58, 96 46, 112 34 M 86 56 L 100 44 M 92 50 L 104 58"
+        fill="none"
+        stroke="#4a2e18"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <path d="M88 130 Q 150 108 186 132 Q 176 168 118 170 Q 78 166 72 146 Z" fill="#8a5a34" />
+      <path d="M78 140 Q 48 128 58 108" fill="#8a5a34" />
+      <circle cx="62" cy="102" r="20" fill="#8a5a34" />
+      <ellipse cx="42" cy="110" rx="14" ry="9" fill="#6e4524" />
+      <circle cx="28" cy="112" r="12" fill="#ff3b3b" opacity="0.35" />
+      <circle cx="28" cy="112" r="6.5" fill="#ff2424" />
+      <circle cx="26" cy="110" r="2" fill="#fff" />
+      <circle cx="68" cy="98" r="2.2" fill="#1b1913" />
+      <ellipse cx="74" cy="88" rx="6" ry="8" fill="#6e4524" />
+      <path d="M96 158 L 86 196 L 100 198 L 108 162 Z M 116 162 L 112 200 L 126 200 L 128 164 Z M 144 158 L 150 196 L 164 194 L 156 156 Z M 164 152 L 176 188 L 190 184 L 174 148 Z" fill="#5c3a22" />
+      <circle cx="108" cy="140" r="5" fill="#1b1913" />
+      <circle cx="108" cy="140" r="2.4" fill={gold} />
+      <path
+        d="M188 96 C 174 76, 162 66, 148 56 M 170 80 L 156 70 M 162 72 L 152 82 M 184 90 C 200 72, 216 60, 232 48 M 206 68 L 220 56 M 212 62 L 224 70"
+        fill="none"
+        stroke="#4a2e18"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      <path d="M196 138 Q 248 120 276 140 Q 268 170 220 172 Q 188 168 184 150 Z" fill="#7a4e2c" />
+      <circle cx="176" cy="116" r="16" fill="#7a4e2c" />
+      <ellipse cx="160" cy="122" rx="10" ry="7" fill="#5c3a22" />
+      <circle cx="150" cy="124" r="3.5" fill="#3d2616" />
+      <circle cx="180" cy="112" r="1.8" fill="#1b1913" />
+      <path d="M206 160 L 198 196 L 212 198 L 218 162 Z M 226 162 L 224 198 L 238 198 L 236 162 Z M 250 156 L 258 192 L 272 188 L 260 152 Z" fill="#5c3a22" />
+      <path d="M120 136 C 180 124, 230 132, 300 152" fill="none" stroke="#e7c56a" strokeWidth="2.4" />
+      <path d="M100 118 C 190 96, 250 108, 320 140" fill="none" stroke="#e7c56a" strokeWidth="1.6" />
+      <path d="M300 208 C 390 234, 530 226, 590 190" fill="none" stroke="#eeeae2" strokeWidth="7" strokeLinecap="round" />
+      <path d="M308 194 C 390 216, 520 210, 572 180" fill="none" stroke="#c8c3b8" strokeWidth="4" strokeLinecap="round" />
+      <path d="M300 200 C 278 192, 274 172, 302 166" fill="none" stroke="#eeeae2" strokeWidth="5" strokeLinecap="round" />
+      <path d="M360 190 V 168 M 520 182 V 160" stroke="#c8c3b8" strokeWidth="3" />
+      <path d="M318 186 L 332 156 H 548 Q 578 156 572 188 Q 450 206 328 190 Z" fill={cranberry} />
+      <path d="M332 156 H 560" fill="none" stroke={gold} strokeWidth="3" />
+      <path d="M548 156 Q 604 136 582 104 Q 560 122 568 152" fill={cranberry} stroke={gold} strokeWidth="2" />
+      <ellipse cx="530" cy="128" rx="34" ry="26" fill={pine} />
+      <path d="M516 112 Q 530 98 546 112" fill="none" stroke="#d8c27a" strokeWidth="2" />
+      <rect x="500" y="112" width="16" height="14" rx="2" fill={gold} />
+      <rect x="514" y="104" width="14" height="12" rx="2" fill={cranberry} />
+      <path d="M360 168 Q 400 160 455 168 L 448 188 Q 400 196 366 186 Z" fill="#9b1d2a" />
+      <ellipse cx="390" cy="186" rx="14" ry="7" fill="#1b1913" />
+      <ellipse cx="430" cy="188" rx="14" ry="7" fill="#1b1913" />
+      <path d="M372 118 L 356 164 H 456 L 442 118 Q 406 104 372 118 Z" fill={cranberry} />
+      <rect x="358" y="156" width="98" height="10" rx="3" fill="#fff" />
+      <rect x="366" y="134" width="82" height="14" rx="2" fill="#1b1913" />
+      <rect x="398" y="128" width="18" height="26" rx="2" fill={gold} />
+      <circle cx="414" cy="92" r="16" fill="#f3d5b8" />
+      <path d="M398 98 Q 414 124 432 98 Q 414 112 398 98" fill="#fff" />
+      <path d="M398 88 Q 414 48 448 82 L 436 92 Q 414 70 402 90 Z" fill={cranberry} />
+      <ellipse cx="416" cy="90" rx="18" ry="6" fill="#fff" />
+      <circle cx="448" cy="68" r="7" fill="#fff" />
+      <circle cx="408" cy="90" r="1.6" fill="#1b1913" />
+      <path d="M386 132 Q 330 142 292 156" fill="none" stroke="#9b1d2a" strokeWidth="8" strokeLinecap="round" />
+      <circle cx="288" cy="158" r="6" fill="#f3d5b8" />
+    </svg>
   </div>
 );
 
@@ -349,6 +683,7 @@ const Opening: Page = () => {
     <div
       style={{
         ...canvas,
+        position: 'relative',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -356,19 +691,41 @@ const Opening: Page = () => {
         boxSizing: 'border-box',
       }}
     >
-      <Corners inset={48} color={accentSoft} />
+      <div
+        aria-hidden
+        style={{
+          position: 'absolute',
+          inset: 0,
+          pointerEvents: 'none',
+          background:
+            'radial-gradient(820px 380px at 100% 0%, rgb(194 59 59 / 0.22), transparent 70%), radial-gradient(720px 460px at 0% 100%, rgb(31 107 69 / 0.28), transparent 72%)',
+        }}
+      />
+      <OpeningSnow />
+      <OpeningLights />
+      <SantaFlight />
+      <Corners inset={48} color="rgb(242 193 78 / 0.7)" />
       <img
         src={CURSOR_MARK}
         alt=""
         aria-hidden
-        style={{ width: 56, height: 56, marginBottom: 40, ...fade(0) }}
+        style={{
+          width: 56,
+          height: 56,
+          marginBottom: 40,
+          position: 'relative',
+          zIndex: 5,
+          ...fade(0),
+        }}
       />
       <span
         style={{
           fontFamily: mono,
           fontSize: 24,
           letterSpacing: '0.22em',
-          color: muted,
+          color: gold,
+          position: 'relative',
+          zIndex: 5,
           ...fade(80),
         }}
       >
@@ -382,11 +739,31 @@ const Opening: Page = () => {
           lineHeight: 1.02,
           margin: '32px 0 0',
           letterSpacing: '-0.03em',
+          position: 'relative',
+          zIndex: 5,
         }}
       >
         <ScrambleText text="Build Something" delay={200} />
         <br />
-        <ScrambleText text="Merry" delay={480} />
+        <ScrambleText
+          text="Merry"
+          delay={480}
+          style={{
+            color: gold,
+            textShadow: '0 0 28px rgb(242 193 78 / 0.35)',
+          }}
+        />
+        <span
+          aria-hidden
+          style={{
+            color: cranberry,
+            fontSize: 48,
+            marginLeft: 18,
+            verticalAlign: 'middle',
+          }}
+        >
+          ✦
+        </span>
       </h1>
       <p
         style={{
@@ -395,6 +772,8 @@ const Opening: Page = () => {
           marginTop: 36,
           maxWidth: 1100,
           lineHeight: 1.5,
+          position: 'relative',
+          zIndex: 5,
           ...fade(900),
         }}
       >
@@ -455,8 +834,16 @@ const Agenda: Page = () => {
         <AgendaRow
           time="19:00"
           label="Afterparty"
-          sub="Sponsored by BetterStack"
+          sub={
+            <>
+              Sponsored by BetterStack
+              <br />
+              Vinohradsky pivovar · Korunni 2506/106, 101 00 Prague
+              10-Vinohrady
+            </>
+          }
           accent
+          qr={{ matrix: AFTERPARTY_QR, href: AFTERPARTY_URL }}
         />
       </div>
       <Footer />
