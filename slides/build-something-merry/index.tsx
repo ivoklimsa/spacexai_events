@@ -777,7 +777,7 @@ const Opening: Page = () => {
           ...fade(900),
         }}
       >
-        Grok Build Prague Hackathon · SpaceXAI
+        Grok Build Prague Hackathon · SpaceXSi
         <br />
         Thanks for coming!
       </p>
@@ -1086,7 +1086,7 @@ const CrewCard = ({
   name,
   photo,
   initials,
-  role = 'SpaceXAI Ambassador',
+  role = 'SpaceXSi Ambassador',
   links,
 }: {
   n: string;
@@ -1435,7 +1435,7 @@ const Partners: Page = () => (
         alignContent: 'start',
       }}
     >
-      <PartnerCard n="01" name="SpaceXAI" logo={logoSpacexai} />
+      <PartnerCard n="01" name="SpaceXSi" logo={logoSpacexai} />
       <PartnerCard
         n="02"
         name="IPFabric"
@@ -1997,7 +1997,7 @@ const AskForHelp: Page = () => {
         />
         <HelpRow
           n="04"
-          name="SpaceXAI"
+          name="SpaceXSi"
           detail="Crew"
           logo={logoSpacexai}
           logoHeight={44}
