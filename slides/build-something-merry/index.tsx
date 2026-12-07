@@ -98,12 +98,60 @@ const MOTION_CSS = `
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes merrySnow {
+  0% { transform: translateY(-24px); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translateY(1100px); opacity: 0.15; }
+}
+@keyframes merryTwinkle {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 1; }
+}
+@keyframes merrySantaFly {
+  0% { transform: translate(1620px, -190px) rotate(-12deg); opacity: 0; }
+  8% { opacity: 1; }
+  38% { transform: translate(980px, 18px) rotate(-8deg); opacity: 1; }
+  68% { transform: translate(360px, 70px) rotate(-4deg); opacity: 1; }
+  100% { transform: translate(48px, 812px) rotate(0deg); opacity: 1; }
+}
+@keyframes merrySantaBob {
+  0%, 100% { transform: translate(48px, 812px) rotate(0deg); }
+  50% { transform: translate(48px, 796px) rotate(-1.2deg); }
+}
+.merry-snow {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  animation-name: merrySnow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.merry-twinkle {
+  animation: merryTwinkle 1.8s ease-in-out infinite;
+}
+.merry-santa {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  pointer-events: none;
+  animation:
+    merrySantaFly 5.6s cubic-bezier(0.22, 0.61, 0.36, 1) both,
+    merrySantaBob 2.8s ease-in-out 5.6s infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .merry-fade {
+  .merry-fade,
+  .merry-snow,
+  .merry-twinkle,
+  .merry-santa {
     animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
   }
+  .merry-santa {
+    transform: translate(48px, 812px) !important;
+    opacity: 1 !important;
+  }
+  .merry-twinkle { opacity: 0.85 !important; }
 }
 `;
 
@@ -335,6 +383,159 @@ const AgendaRow = ({
   </div>
 );
 
+const gold = '#f2c14e';
+const pine = '#1f6b45';
+const cranberry = '#c23b3b';
+
+const SnowFlake = ({
+  left,
+  size,
+  delay,
+  duration,
+  drift,
+}: {
+  left: number;
+  size: number;
+  delay: string;
+  duration: string;
+  drift: number;
+}) => (
+  <span
+    className="merry-snow"
+    aria-hidden
+    style={{
+      left,
+      width: size,
+      height: size,
+      animationDelay: delay,
+      animationDuration: duration,
+      opacity: 0.85,
+      boxShadow: `${drift}px 0 0 0 rgb(255 255 255 / 0.35)`,
+    }}
+  />
+);
+
+const OpeningSnow = () => (
+  <div
+    aria-hidden
+    style={{
+      position: 'absolute',
+      inset: 0,
+      overflow: 'hidden',
+      pointerEvents: 'none',
+      zIndex: 2,
+    }}
+  >
+    <SnowFlake left={80} size={6} delay="-1.2s" duration="9s" drift={10} />
+    <SnowFlake left={180} size={4} delay="-4s" duration="11s" drift={-8} />
+    <SnowFlake left={310} size={8} delay="-2.4s" duration="13s" drift={14} />
+    <SnowFlake left={460} size={5} delay="-6s" duration="10s" drift={-12} />
+    <SnowFlake left={620} size={7} delay="-0.6s" duration="12s" drift={8} />
+    <SnowFlake left={760} size={4} delay="-3.2s" duration="8.5s" drift={-6} />
+    <SnowFlake left={900} size={9} delay="-5.1s" duration="14s" drift={16} />
+    <SnowFlake left={1040} size={5} delay="-1.8s" duration="9.5s" drift={-10} />
+    <SnowFlake left={1180} size={6} delay="-7s" duration="11.5s" drift={12} />
+    <SnowFlake left={1340} size={4} delay="-2.8s" duration="8s" drift={-14} />
+    <SnowFlake left={1500} size={8} delay="-4.6s" duration="12.5s" drift={9} />
+    <SnowFlake left={1660} size={5} delay="-0.4s" duration="10.5s" drift={-8} />
+    <SnowFlake left={1800} size={7} delay="-6.4s" duration="13.5s" drift={11} />
+  </div>
+);
+
+const OpeningLights = () => (
+  <svg
+    aria-hidden
+    width="1920"
+    height="1080"
+    viewBox="0 0 1920 1080"
+    style={{
+      position: 'absolute',
+      inset: 0,
+      pointerEvents: 'none',
+      zIndex: 4,
+    }}
+  >
+    <path
+      d="M40 36 C 220 78, 380 8, 560 40 S 900 86, 1100 34 S 1500 8, 1880 42"
+      fill="none"
+      stroke={pine}
+      strokeWidth="3"
+      opacity="0.85"
+    />
+    <circle className="merry-twinkle" cx="120" cy="58" r="7" fill={cranberry} />
+    <circle className="merry-twinkle" cx="280" cy="28" r="6" fill={gold} style={{ animationDelay: '0.3s' }} />
+    <circle className="merry-twinkle" cx="460" cy="52" r="7" fill="#7dcea0" style={{ animationDelay: '0.7s' }} />
+    <circle className="merry-twinkle" cx="680" cy="24" r="6" fill={cranberry} style={{ animationDelay: '0.15s' }} />
+    <circle className="merry-twinkle" cx="900" cy="62" r="7" fill={gold} style={{ animationDelay: '0.9s' }} />
+    <circle className="merry-twinkle" cx="1120" cy="30" r="6" fill="#7dcea0" style={{ animationDelay: '0.45s' }} />
+    <circle className="merry-twinkle" cx="1340" cy="56" r="7" fill={cranberry} style={{ animationDelay: '1.1s' }} />
+    <circle className="merry-twinkle" cx="1560" cy="26" r="6" fill={gold} style={{ animationDelay: '0.2s' }} />
+    <circle className="merry-twinkle" cx="1760" cy="50" r="7" fill="#7dcea0" style={{ animationDelay: '0.6s' }} />
+    <circle className="merry-twinkle" cx="36" cy="220" r="6" fill={gold} style={{ animationDelay: '0.4s' }} />
+    <circle className="merry-twinkle" cx="36" cy="420" r="6" fill={cranberry} style={{ animationDelay: '0.8s' }} />
+    <circle className="merry-twinkle" cx="36" cy="640" r="6" fill="#7dcea0" style={{ animationDelay: '0.1s' }} />
+    <circle className="merry-twinkle" cx="1884" cy="220" r="6" fill={cranberry} style={{ animationDelay: '0.55s' }} />
+    <circle className="merry-twinkle" cx="1884" cy="440" r="6" fill={gold} style={{ animationDelay: '1s' }} />
+    <circle className="merry-twinkle" cx="1884" cy="680" r="6" fill="#7dcea0" style={{ animationDelay: '0.25s' }} />
+  </svg>
+);
+
+const SantaFlight = () => (
+  <div className="merry-santa" aria-hidden>
+    <svg
+      width="340"
+      height="128"
+      viewBox="0 0 340 128"
+      style={{ transform: 'scaleX(-1)' }}
+    >
+      <path
+        d="M118 78 C 150 70, 168 74, 196 70"
+        fill="none"
+        stroke={gold}
+        strokeWidth="2"
+      />
+      <path
+        d="M36 70 C 48 48, 70 46, 86 62"
+        fill="none"
+        stroke="#6b4423"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M48 58 L 40 42 M 48 58 L 56 40 M 62 50 L 58 36"
+        fill="none"
+        stroke="#6b4423"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <ellipse cx="62" cy="84" rx="28" ry="14" fill="#c4a574" />
+      <circle cx="96" cy="70" r="12" fill="#c4a574" />
+      <circle cx="100" cy="68" r="1.6" fill="#1b1913" />
+      <path d="M48 96 L 42 114 M 62 98 L 60 116 M 78 96 L 84 114" stroke="#6b4423" strokeWidth="2.5" strokeLinecap="round" />
+      <ellipse cx="168" cy="86" rx="26" ry="13" fill="#b8956a" />
+      <circle cx="198" cy="74" r="11" fill="#b8956a" />
+      <path d="M186 62 L 178 46 M 186 62 L 196 44" fill="none" stroke="#6b4423" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M154 98 L 148 114 M 170 100 L 168 116" stroke="#6b4423" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        d="M214 96 C 230 70, 268 64, 312 78 L 318 98 C 270 112, 236 114, 210 102 Z"
+        fill={cranberry}
+      />
+      <path
+        d="M206 104 C 250 124, 310 116, 328 96"
+        fill="none"
+        stroke={gold}
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <ellipse cx="268" cy="70" rx="20" ry="14" fill={pine} />
+      <circle cx="300" cy="62" r="10" fill="#f3d5b8" />
+      <path d="M290 58 Q 300 40 314 56" fill={cranberry} />
+      <circle cx="312" cy="54" r="3" fill="#fff" />
+      <path d="M292 66 Q 300 76 310 66" fill="#fff" />
+    </svg>
+  </div>
+);
+
 const Opening: Page = () => {
   const reduced = usePrefersReducedMotion();
   const fade = (delayMs: number): CSSProperties =>
@@ -349,6 +550,7 @@ const Opening: Page = () => {
     <div
       style={{
         ...canvas,
+        position: 'relative',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -356,19 +558,41 @@ const Opening: Page = () => {
         boxSizing: 'border-box',
       }}
     >
-      <Corners inset={48} color={accentSoft} />
+      <div
+        aria-hidden
+        style={{
+          position: 'absolute',
+          inset: 0,
+          pointerEvents: 'none',
+          background:
+            'radial-gradient(820px 380px at 100% 0%, rgb(194 59 59 / 0.22), transparent 70%), radial-gradient(720px 460px at 0% 100%, rgb(31 107 69 / 0.28), transparent 72%)',
+        }}
+      />
+      <OpeningSnow />
+      <OpeningLights />
+      <SantaFlight />
+      <Corners inset={48} color="rgb(242 193 78 / 0.7)" />
       <img
         src={CURSOR_MARK}
         alt=""
         aria-hidden
-        style={{ width: 56, height: 56, marginBottom: 40, ...fade(0) }}
+        style={{
+          width: 56,
+          height: 56,
+          marginBottom: 40,
+          position: 'relative',
+          zIndex: 5,
+          ...fade(0),
+        }}
       />
       <span
         style={{
           fontFamily: mono,
           fontSize: 24,
           letterSpacing: '0.22em',
-          color: muted,
+          color: gold,
+          position: 'relative',
+          zIndex: 5,
           ...fade(80),
         }}
       >
@@ -382,11 +606,31 @@ const Opening: Page = () => {
           lineHeight: 1.02,
           margin: '32px 0 0',
           letterSpacing: '-0.03em',
+          position: 'relative',
+          zIndex: 5,
         }}
       >
         <ScrambleText text="Build Something" delay={200} />
         <br />
-        <ScrambleText text="Merry" delay={480} />
+        <ScrambleText
+          text="Merry"
+          delay={480}
+          style={{
+            color: gold,
+            textShadow: '0 0 28px rgb(242 193 78 / 0.35)',
+          }}
+        />
+        <span
+          aria-hidden
+          style={{
+            color: cranberry,
+            fontSize: 48,
+            marginLeft: 18,
+            verticalAlign: 'middle',
+          }}
+        >
+          ✦
+        </span>
       </h1>
       <p
         style={{
@@ -395,6 +639,8 @@ const Opening: Page = () => {
           marginTop: 36,
           maxWidth: 1100,
           lineHeight: 1.5,
+          position: 'relative',
+          zIndex: 5,
           ...fade(900),
         }}
       >
