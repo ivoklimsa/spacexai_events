@@ -112,11 +112,11 @@ const MOTION_CSS = `
   8% { opacity: 1; }
   38% { transform: translate(980px, 18px) rotate(-8deg); opacity: 1; }
   68% { transform: translate(360px, 70px) rotate(-4deg); opacity: 1; }
-  100% { transform: translate(48px, 812px) rotate(0deg); opacity: 1; }
+  100% { transform: translate(24px, 760px) rotate(0deg); opacity: 1; }
 }
 @keyframes merrySantaBob {
-  0%, 100% { transform: translate(48px, 812px) rotate(0deg); }
-  50% { transform: translate(48px, 796px) rotate(-1.2deg); }
+  0%, 100% { transform: translate(24px, 760px) rotate(0deg); }
+  50% { transform: translate(24px, 744px) rotate(-1.2deg); }
 }
 .merry-snow {
   position: absolute;
@@ -148,7 +148,7 @@ const MOTION_CSS = `
     animation: none !important;
   }
   .merry-santa {
-    transform: translate(48px, 812px) !important;
+    transform: translate(24px, 760px) !important;
     opacity: 1 !important;
   }
   .merry-twinkle { opacity: 0.85 !important; }
@@ -482,56 +482,80 @@ const OpeningLights = () => (
 
 const SantaFlight = () => (
   <div className="merry-santa" aria-hidden>
-    <svg
-      width="340"
-      height="128"
-      viewBox="0 0 340 128"
-      style={{ transform: 'scaleX(-1)' }}
-    >
+    <svg width="560" height="210" viewBox="0 0 640 240">
       <path
-        d="M118 78 C 150 70, 168 74, 196 70"
+        d="M575 170 C 600 150, 615 130, 630 108"
         fill="none"
         stroke={gold}
         strokeWidth="2"
+        strokeDasharray="4 6"
+        opacity="0.8"
       />
+      <circle className="merry-twinkle" cx="598" cy="148" r="3" fill={gold} />
+      <circle className="merry-twinkle" cx="618" cy="112" r="2.4" fill="#fff" style={{ animationDelay: '0.3s' }} />
+      <circle className="merry-twinkle" cx="586" cy="118" r="2.2" fill={cranberry} style={{ animationDelay: '0.7s' }} />
+      <path d="M608 92 L612 82 L616 92 L626 96 L616 100 L612 110 L608 100 L598 96 Z" fill={gold} />
+      <path d="M560 150 L564 142 L568 150 L576 154 L568 158 L564 166 L560 158 L552 154 Z" fill="#fff" opacity="0.85" />
       <path
-        d="M36 70 C 48 48, 70 46, 86 62"
+        d="M70 86 C 54 64, 40 54, 24 44 M 48 68 L 34 58 M 40 60 L 30 68 M 66 78 C 80 58, 96 46, 112 34 M 86 56 L 100 44 M 92 50 L 104 58"
         fill="none"
-        stroke="#6b4423"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M48 58 L 40 42 M 48 58 L 56 40 M 62 50 L 58 36"
-        fill="none"
-        stroke="#6b4423"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <ellipse cx="62" cy="84" rx="28" ry="14" fill="#c4a574" />
-      <circle cx="96" cy="70" r="12" fill="#c4a574" />
-      <circle cx="100" cy="68" r="1.6" fill="#1b1913" />
-      <path d="M48 96 L 42 114 M 62 98 L 60 116 M 78 96 L 84 114" stroke="#6b4423" strokeWidth="2.5" strokeLinecap="round" />
-      <ellipse cx="168" cy="86" rx="26" ry="13" fill="#b8956a" />
-      <circle cx="198" cy="74" r="11" fill="#b8956a" />
-      <path d="M186 62 L 178 46 M 186 62 L 196 44" fill="none" stroke="#6b4423" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M154 98 L 148 114 M 170 100 L 168 116" stroke="#6b4423" strokeWidth="2.5" strokeLinecap="round" />
-      <path
-        d="M214 96 C 230 70, 268 64, 312 78 L 318 98 C 270 112, 236 114, 210 102 Z"
-        fill={cranberry}
-      />
-      <path
-        d="M206 104 C 250 124, 310 116, 328 96"
-        fill="none"
-        stroke={gold}
+        stroke="#4a2e18"
         strokeWidth="4"
         strokeLinecap="round"
       />
-      <ellipse cx="268" cy="70" rx="20" ry="14" fill={pine} />
-      <circle cx="300" cy="62" r="10" fill="#f3d5b8" />
-      <path d="M290 58 Q 300 40 314 56" fill={cranberry} />
-      <circle cx="312" cy="54" r="3" fill="#fff" />
-      <path d="M292 66 Q 300 76 310 66" fill="#fff" />
+      <path d="M88 130 Q 150 108 186 132 Q 176 168 118 170 Q 78 166 72 146 Z" fill="#8a5a34" />
+      <path d="M78 140 Q 48 128 58 108" fill="#8a5a34" />
+      <circle cx="62" cy="102" r="20" fill="#8a5a34" />
+      <ellipse cx="42" cy="110" rx="14" ry="9" fill="#6e4524" />
+      <circle cx="28" cy="112" r="12" fill="#ff3b3b" opacity="0.35" />
+      <circle cx="28" cy="112" r="6.5" fill="#ff2424" />
+      <circle cx="26" cy="110" r="2" fill="#fff" />
+      <circle cx="68" cy="98" r="2.2" fill="#1b1913" />
+      <ellipse cx="74" cy="88" rx="6" ry="8" fill="#6e4524" />
+      <path d="M96 158 L 86 196 L 100 198 L 108 162 Z M 116 162 L 112 200 L 126 200 L 128 164 Z M 144 158 L 150 196 L 164 194 L 156 156 Z M 164 152 L 176 188 L 190 184 L 174 148 Z" fill="#5c3a22" />
+      <circle cx="108" cy="140" r="5" fill="#1b1913" />
+      <circle cx="108" cy="140" r="2.4" fill={gold} />
+      <path
+        d="M188 96 C 174 76, 162 66, 148 56 M 170 80 L 156 70 M 162 72 L 152 82 M 184 90 C 200 72, 216 60, 232 48 M 206 68 L 220 56 M 212 62 L 224 70"
+        fill="none"
+        stroke="#4a2e18"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      <path d="M196 138 Q 248 120 276 140 Q 268 170 220 172 Q 188 168 184 150 Z" fill="#7a4e2c" />
+      <circle cx="176" cy="116" r="16" fill="#7a4e2c" />
+      <ellipse cx="160" cy="122" rx="10" ry="7" fill="#5c3a22" />
+      <circle cx="150" cy="124" r="3.5" fill="#3d2616" />
+      <circle cx="180" cy="112" r="1.8" fill="#1b1913" />
+      <path d="M206 160 L 198 196 L 212 198 L 218 162 Z M 226 162 L 224 198 L 238 198 L 236 162 Z M 250 156 L 258 192 L 272 188 L 260 152 Z" fill="#5c3a22" />
+      <path d="M120 136 C 180 124, 230 132, 300 152" fill="none" stroke="#e7c56a" strokeWidth="2.4" />
+      <path d="M100 118 C 190 96, 250 108, 320 140" fill="none" stroke="#e7c56a" strokeWidth="1.6" />
+      <path d="M300 208 C 390 234, 530 226, 590 190" fill="none" stroke="#eeeae2" strokeWidth="7" strokeLinecap="round" />
+      <path d="M308 194 C 390 216, 520 210, 572 180" fill="none" stroke="#c8c3b8" strokeWidth="4" strokeLinecap="round" />
+      <path d="M300 200 C 278 192, 274 172, 302 166" fill="none" stroke="#eeeae2" strokeWidth="5" strokeLinecap="round" />
+      <path d="M360 190 V 168 M 520 182 V 160" stroke="#c8c3b8" strokeWidth="3" />
+      <path d="M318 186 L 332 156 H 548 Q 578 156 572 188 Q 450 206 328 190 Z" fill={cranberry} />
+      <path d="M332 156 H 560" fill="none" stroke={gold} strokeWidth="3" />
+      <path d="M548 156 Q 604 136 582 104 Q 560 122 568 152" fill={cranberry} stroke={gold} strokeWidth="2" />
+      <ellipse cx="530" cy="128" rx="34" ry="26" fill={pine} />
+      <path d="M516 112 Q 530 98 546 112" fill="none" stroke="#d8c27a" strokeWidth="2" />
+      <rect x="500" y="112" width="16" height="14" rx="2" fill={gold} />
+      <rect x="514" y="104" width="14" height="12" rx="2" fill={cranberry} />
+      <path d="M360 168 Q 400 160 455 168 L 448 188 Q 400 196 366 186 Z" fill="#9b1d2a" />
+      <ellipse cx="390" cy="186" rx="14" ry="7" fill="#1b1913" />
+      <ellipse cx="430" cy="188" rx="14" ry="7" fill="#1b1913" />
+      <path d="M372 118 L 356 164 H 456 L 442 118 Q 406 104 372 118 Z" fill={cranberry} />
+      <rect x="358" y="156" width="98" height="10" rx="3" fill="#fff" />
+      <rect x="366" y="134" width="82" height="14" rx="2" fill="#1b1913" />
+      <rect x="398" y="128" width="18" height="26" rx="2" fill={gold} />
+      <circle cx="414" cy="92" r="16" fill="#f3d5b8" />
+      <path d="M398 98 Q 414 124 432 98 Q 414 112 398 98" fill="#fff" />
+      <path d="M398 88 Q 414 48 448 82 L 436 92 Q 414 70 402 90 Z" fill={cranberry} />
+      <ellipse cx="416" cy="90" rx="18" ry="6" fill="#fff" />
+      <circle cx="448" cy="68" r="7" fill="#fff" />
+      <circle cx="408" cy="90" r="1.6" fill="#1b1913" />
+      <path d="M386 132 Q 330 142 292 156" fill="none" stroke="#9b1d2a" strokeWidth="8" strokeLinecap="round" />
+      <circle cx="288" cy="158" r="6" fill="#f3d5b8" />
     </svg>
   </div>
 );
