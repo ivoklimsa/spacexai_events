@@ -1646,19 +1646,25 @@ const Scoring: Page = () => (
         n="01"
         label="Execution"
         question="Does it work? What was actually built?"
-        weight="1–5 × 2"
+        weight="1–5"
       />
       <ScoreRow
         n="02"
         label="Usefulness"
         question="Is the problem real, and would someone use this?"
-        weight="1–5 × 1"
+        weight="1–5"
       />
       <ScoreRow
         n="03"
         label="Clarity"
         question="Can we understand the demo and why it matters?"
-        weight="1–5 × 1"
+        weight="1–5"
+      />
+      <ScoreRow
+        n="04"
+        label="Ugly sweater"
+        question="Show up in one? Bonus point."
+        weight="+1"
       />
       <div
         style={{
@@ -1679,7 +1685,7 @@ const Scoring: Page = () => (
             letterSpacing: '0.02em',
           }}
         >
-          Total = (Execution × 2) + Usefulness + Clarity · Max 20
+          Total = Execution + Usefulness + Clarity (+1 sweater) · Max 16
         </p>
       </div>
       <p
@@ -1691,7 +1697,7 @@ const Scoring: Page = () => (
         }}
       >
         Working focused tool ·{' '}
-        <span style={{ color: 'var(--osd-text)' }}>4×2 + 4 + 5 = 17/20</span>
+        <span style={{ color: 'var(--osd-text)' }}>4 + 4 + 5 + 1 = 14/16</span>
       </p>
       <p
         style={{
