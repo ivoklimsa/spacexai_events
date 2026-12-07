@@ -378,10 +378,12 @@ const AgendaQr = ({
   matrix,
   href,
   size = 104,
+  caption = 'WEB',
 }: {
   matrix: readonly string[];
   href: string;
   size?: number;
+  caption?: string;
 }) => {
   const n = matrix.length;
   const cell = size / n;
@@ -432,7 +434,7 @@ const AgendaQr = ({
           letterSpacing: '0.1em',
         }}
       >
-        WEB
+        {caption}
       </span>
     </div>
   );
@@ -666,6 +668,235 @@ const SantaFlight = () => (
       <path d="M386 132 Q 330 142 292 156" fill="none" stroke="#9b1d2a" strokeWidth="8" strokeLinecap="round" />
       <circle cx="288" cy="158" r="6" fill="#f3d5b8" />
     </svg>
+  </div>
+);
+
+const PRAGUE_CALENDAR_URL = 'https://luma.com/spacexsi-prague';
+const BRNO_CALENDAR_URL = 'https://luma.com/spacexai-brno';
+
+const PRAGUE_CALENDAR_QR = [
+  '000000000000000000000000000000000',
+  '000000000000000000000000000000000',
+  '001111111011111000010000111111100',
+  '001000001000110000101100100000100',
+  '001011101001111101110010101110100',
+  '001011101010000011101000101110100',
+  '001011101010111110100000101110100',
+  '001000001011100111011100100000100',
+  '001111111010101010101010111111100',
+  '000000000011111010011100000000000',
+  '001000101111001111110111111100100',
+  '001001000110000000011000101111100',
+  '000110111101000111010010000000100',
+  '000001010000011101111001010101100',
+  '001001101111010100011111000001000',
+  '000100010100111110111000111111100',
+  '001101011110111000111001100110100',
+  '001101100001100010011000001001100',
+  '001101101010100111010101000001000',
+  '001000100010111000000000111101100',
+  '000011101000101111010010000010100',
+  '000010000011100101010100000001100',
+  '001101101011110100010111111100100',
+  '000000000010011111100010001000100',
+  '001111111011100001000110101110100',
+  '001000001000110011010110001001100',
+  '001011101011011110110111111100000',
+  '001011101001001001101001010000100',
+  '001011101001011001010111000111100',
+  '001000001000010100011010010101100',
+  '001111111010000110010111010101000',
+  '000000000000000000000000000000000',
+  '000000000000000000000000000000000',
+] as const;
+
+const BRNO_CALENDAR_QR = [
+  '000000000000000000000000000000000',
+  '000000000000000000000000000000000',
+  '001111111011010000010000111111100',
+  '001000001000010000101100100000100',
+  '001011101001111101110010101110100',
+  '001011101011101011101000101110100',
+  '001011101010100110101000101110100',
+  '001000001010100111001100100000100',
+  '001111111010101010101010111111100',
+  '000000000010100010011100000000000',
+  '001000101111001111110111111100100',
+  '001110110110011000011000101111100',
+  '001111101111101111010010000000100',
+  '000000110100001101111001010101100',
+  '001001011010101100011111000001000',
+  '001111000001101110111000111111100',
+  '001001001101110000111001100110100',
+  '000111100000110010011000001001100',
+  '001100101000001111110101000001000',
+  '001100110101001000001000111101100',
+  '000001001100111111000010000010100',
+  '000001100000010101110100000001100',
+  '001100101101100100010111111100100',
+  '000000000011100110100010001000100',
+  '001111111010000000100110101110100',
+  '001000001001110010010110001001000',
+  '001011101011011111010111111101100',
+  '001011101000100000011001010001000',
+  '001011101001101001001111000111100',
+  '001000001001000000010010010101100',
+  '001111111010101011010111010101000',
+  '000000000000000000000000000000000',
+  '000000000000000000000000000000000',
+] as const;
+
+const CommunityUpdate: Page = () => (
+  <div
+    style={{
+      ...canvas,
+      padding: pad,
+      display: 'flex',
+      flexDirection: 'column',
+      boxSizing: 'border-box',
+    }}
+  >
+    <Corners inset={14} />
+    <Eyebrow>community</Eyebrow>
+    <h2
+      style={{
+        fontFamily: 'var(--osd-font-display)',
+        fontSize: 58,
+        fontWeight: 800,
+        margin: '12px 0 28px',
+        lineHeight: 1.05,
+      }}
+    >
+      Grok Build community update.
+    </h2>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: '1.15fr 0.85fr',
+        gap: 36,
+        flex: 1,
+        maxWidth: 1680,
+        minHeight: 0,
+        alignContent: 'start',
+      }}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+        <div>
+          <span
+            style={{
+              fontFamily: mono,
+              fontSize: 18,
+              color: 'var(--osd-accent)',
+              letterSpacing: '0.14em',
+            }}
+          >
+            2027 PLANS
+          </span>
+          <p
+            style={{
+              fontSize: 32,
+              fontWeight: 700,
+              lineHeight: 1.35,
+              margin: '14px 0 0',
+            }}
+          >
+            At least one event each quarter — Meetup, Hackathon, or Workshop.
+          </p>
+          <p
+            style={{
+              fontSize: 28,
+              color: muted,
+              lineHeight: 1.45,
+              margin: '16px 0 0',
+            }}
+          >
+            Focus stays on the Grok family (Build & Bot). We are expanding
+            events to Brno.
+          </p>
+        </div>
+        <div
+          style={{
+            marginTop: 'auto',
+            padding: '24px 28px',
+            borderRadius: 14,
+            background: accentWash,
+            border: `1px solid ${accentSoft}`,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: mono,
+              fontSize: 18,
+              color: 'var(--osd-accent)',
+              letterSpacing: '0.14em',
+            }}
+          >
+            2026 IN A NUTSHELL · 6 EVENTS
+          </span>
+          <p
+            style={{
+              fontSize: 26,
+              lineHeight: 1.45,
+              margin: '12px 0 0',
+              color: 'var(--osd-text)',
+            }}
+          >
+            1 Café Cursor · 2 Cursor meetups · 2 Cursor hackathons · GrokBot
+            workshop
+          </p>
+        </div>
+      </div>
+      <div
+        style={{
+          position: 'relative',
+          background: panel,
+          border: `1px solid ${line}`,
+          borderRadius: 14,
+          padding: '36px 32px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 24,
+          minHeight: 0,
+        }}
+      >
+        <Corners inset={12} />
+        <span
+          style={{
+            fontFamily: mono,
+            fontSize: 18,
+            color: 'var(--osd-accent)',
+            letterSpacing: '0.14em',
+          }}
+        >
+          SUBSCRIBE
+        </span>
+        <p style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.3, margin: 0 }}>
+          Scan for Prague and Brno calendars.
+        </p>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            gap: 24,
+            marginTop: 'auto',
+          }}
+        >
+          <AgendaQr
+            matrix={PRAGUE_CALENDAR_QR}
+            href={PRAGUE_CALENDAR_URL}
+            size={168}
+            caption="PRAGUE"
+          />
+          <AgendaQr
+            matrix={BRNO_CALENDAR_QR}
+            href={BRNO_CALENDAR_URL}
+            size={168}
+            caption="BRNO"
+          />
+        </div>
+      </div>
+    </div>
+    <Footer />
   </div>
 );
 
@@ -2115,6 +2346,7 @@ const CheckIn: Page = () => {
 
 export default [
   Opening,
+  CommunityUpdate,
   Agenda,
   Jury,
   Crew,
