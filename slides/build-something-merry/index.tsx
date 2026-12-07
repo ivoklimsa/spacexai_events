@@ -1245,7 +1245,7 @@ const Crew: Page = () => (
         photo={photoDejan}
         initials="DL"
         links={[
-          { label: 'X', src: dejanXQr, href: 'https://x.com/lazeskid' },
+          { label: 'X', src: dejanXQr, href: 'https://x.com/lazeski' },
           {
             label: 'LI',
             src: dejanLiQr,
