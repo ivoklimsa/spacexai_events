@@ -30,6 +30,7 @@ import photoKornel from './assets/photo-kornel.jpg';
 import photoMariana from './assets/photo-mariana.jpg';
 import photoPavel from './assets/photo-pavel.jpg';
 import photoPetr from './assets/photo-petr.jpg';
+import photoSimon from './assets/photo-simon.jpg';
 
 export const design: DesignSystem = {
   palette: { bg: '#14120b', text: '#edecec', accent: '#f54e00' },
@@ -1286,10 +1287,11 @@ const Jury: Page = () => (
       />
       <JuryCard
         n="03"
-        name="BetterStack"
+        name="Šimon Let"
         role="Product Engineer, BetterStack"
-        intro="Name TBA soon"
-        initials="BS"
+        intro="From BetterStack"
+        photo={photoSimon}
+        initials="SL"
       />
     </div>
     <Footer />
