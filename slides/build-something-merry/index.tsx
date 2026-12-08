@@ -1279,7 +1279,7 @@ const Jury: Page = () => (
       />
       <JuryCard
         n="02"
-        name="Petr Podrouzek"
+        name="Petr Podroužek"
         role="CTO, IPFabric"
         intro="Leads the craft"
         photo={photoPetr}
@@ -2247,7 +2247,7 @@ const AskForHelp: Page = () => {
         />
         <HelpRow
           n="02"
-          name="Michal Medek, Roman Kašpar"
+          name="Michal Medek, Roman Kašpar, Pavel Bykov, Petr Podroužek"
           logo={logoIpfabric}
           logoHeight={28}
           delayMs={680}
