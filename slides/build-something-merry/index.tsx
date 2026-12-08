@@ -2246,7 +2246,7 @@ const AskForHelp: Page = () => {
         <HelpRow
           n="02"
           name="IPFabric"
-          detail="TBD"
+          detail="Michal Medek, Roman Kašpar"
           logo={logoIpfabric}
           logoHeight={28}
           delayMs={680}
@@ -2254,7 +2254,7 @@ const AskForHelp: Page = () => {
         <HelpRow
           n="03"
           name="BetterStack"
-          detail="TBD"
+          detail="Šimon Let"
           logo={logoBetterstack}
           logoHeight={26}
           delayMs={840}
