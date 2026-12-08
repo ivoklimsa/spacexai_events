@@ -2112,7 +2112,7 @@ const HelpRow = ({
 }: {
   n: string;
   name: string;
-  detail: string;
+  detail?: string;
   logo: string;
   logoHeight?: number;
   delayMs: number;
@@ -2174,16 +2174,18 @@ const HelpRow = ({
         <div style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.2 }}>
           {name}
         </div>
-        <div
-          style={{
-            fontSize: 26,
-            color: muted,
-            marginTop: 6,
-            lineHeight: 1.35,
-          }}
-        >
-          {detail}
-        </div>
+        {detail ? (
+          <div
+            style={{
+              fontSize: 26,
+              color: muted,
+              marginTop: 6,
+              lineHeight: 1.35,
+            }}
+          >
+            {detail}
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -2245,16 +2247,14 @@ const AskForHelp: Page = () => {
         />
         <HelpRow
           n="02"
-          name="IPFabric"
-          detail="TBD"
+          name="Michal Medek, Roman Kašpar"
           logo={logoIpfabric}
           logoHeight={28}
           delayMs={680}
         />
         <HelpRow
           n="03"
-          name="BetterStack"
-          detail="TBD"
+          name="Šimon Let"
           logo={logoBetterstack}
           logoHeight={26}
           delayMs={840}
