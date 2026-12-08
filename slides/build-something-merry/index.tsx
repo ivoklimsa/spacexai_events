@@ -21,6 +21,7 @@ import marianaLiQr from './assets/mariana-li-qr.svg';
 import logoBetterstack from './assets/logo-betterstack.svg';
 import logoIpfabric from './assets/logo-ipfabric.svg';
 import logoMergit from './assets/logo-mergit.svg';
+import logoMergitMark from './assets/logo-mergit.png';
 import logoSpacexai from './assets/logo-spacexai.png';
 import photoChin from './assets/photo-chin.jpg';
 import photoDejan from './assets/photo-dejan.jpg';
@@ -2233,8 +2234,8 @@ const AskForHelp: Page = () => {
           n="01"
           name="Katka Kolarova"
           detail="Presentation polishment"
-          logo={logoMergit}
-          logoHeight={44}
+          logo={logoMergitMark}
+          logoHeight={56}
           delayMs={520}
         />
         <HelpRow
