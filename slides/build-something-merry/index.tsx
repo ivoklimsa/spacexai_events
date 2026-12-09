@@ -12,6 +12,7 @@ import chinLiQr from './assets/chin-li-qr.svg';
 import chinXQr from './assets/chin-x-qr.svg';
 import dejanLiQr from './assets/dejan-li-qr.svg';
 import dejanXQr from './assets/dejan-x-qr.svg';
+import eleanorLiQr from './assets/eleanor-li-qr.svg';
 import ivoLiQr from './assets/ivo-li-qr.svg';
 import ivoXQr from './assets/ivo-x-qr.svg';
 import katkaLiQr from './assets/katka-li-qr.svg';
@@ -25,6 +26,7 @@ import logoMergitMark from './assets/logo-mergit.png';
 import logoSpacexai from './assets/logo-spacexai.png';
 import photoChin from './assets/photo-chin.jpg';
 import photoDejan from './assets/photo-dejan.jpg';
+import photoEleanor from './assets/photo-eleanor.jpg';
 import photoIvo from './assets/photo-ivo.jpg';
 import photoKatka from './assets/photo-katka.jpg';
 import photoKornel from './assets/photo-kornel.jpg';
@@ -1557,6 +1559,19 @@ const Crew: Page = () => (
             label: 'LI',
             src: ivoLiQr,
             href: 'https://www.linkedin.com/in/ivoklimsa',
+          },
+        ]}
+      />
+      <CrewCard
+        n="07"
+        name="Eleanor Menchu Melgar"
+        photo={photoEleanor}
+        initials="EM"
+        links={[
+          {
+            label: 'LI',
+            src: eleanorLiQr,
+            href: 'https://www.linkedin.com/in/eleanormm2/',
           },
         ]}
       />
